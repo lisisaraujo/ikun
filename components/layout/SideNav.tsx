@@ -18,6 +18,20 @@ const SECTIONS = [
   { id: 'contact', label: 'Contact', href: '/#contact' },
 ]
 
+interface ProjectMenuItem {
+  title: string
+  slug: string
+  year: number
+}
+
+type MenuRow =
+  | { kind: 'year'; id: string; label: string; year: number; anchorIndex: number }
+  | { kind: 'link'; id: string; label: string; href: string; itemIndex: number; year?: number }
+
+interface SideNavProps {
+  projectItems?: ProjectMenuItem[]
+}
+
 function getSectionElement(id: string) {
   return document.getElementById(id === 'home' ? 'hero' : id)
 }
@@ -26,10 +40,43 @@ function getDocumentTop(el: HTMLElement) {
   return el.getBoundingClientRect().top + window.scrollY
 }
 
-export default function SideNav() {
+export default function SideNav({ projectItems }: SideNavProps) {
   const pathname = usePathname()
   const router = useRouter()
   const isHome = pathname === '/'
+  const isProjectRoute = pathname.startsWith('/projects/')
+  const isProjectMenu = isProjectRoute && projectItems !== undefined
+  const activeProject = projectItems?.find((project) => `/projects/${project.slug}` === pathname)
+  const [expandedProjectYear, setExpandedProjectYear] = useState<number | null>(activeProject?.year ?? null)
+  const menuItems = isProjectMenu
+    ? projectItems.map((project) => ({
+      id: project.slug,
+      label: project.title,
+      href: `/projects/${project.slug}`,
+    }))
+    : SECTIONS
+  const menuRows: MenuRow[] = isProjectMenu
+    ? projectItems.reduce<MenuRow[]>((rows, project, index) => {
+      if (index === 0 || projectItems[index - 1].year !== project.year) {
+        rows.push({
+          kind: 'year',
+          id: `year-${project.year}`,
+          label: String(project.year),
+          year: project.year,
+          anchorIndex: index,
+        })
+      }
+      rows.push({
+        kind: 'link',
+        id: project.slug,
+        label: project.title,
+        href: `/projects/${project.slug}`,
+        itemIndex: index,
+        year: project.year,
+      })
+      return rows
+    }, [])
+    : SECTIONS.map((section, index) => ({ ...section, kind: 'link' as const, itemIndex: index }))
   const reducedMotion = useReducedMotion()
   const rootRef = useRef<HTMLDivElement>(null)
   const lastScrollYRef = useRef(0)
@@ -40,6 +87,22 @@ export default function SideNav() {
   const [hovered, setHovered] = useState(false)
   const expanded = open || hovered
   const [collapseAnimating, setCollapseAnimating] = useState(false)
+  const activeMenuIndex = isProjectMenu
+    ? Math.max(0, menuItems.findIndex((item) => item.href === pathname))
+    : currentIndex
+  const activeMenuRowIndex = isProjectMenu
+    ? menuRows.findIndex((row) => row.kind === 'link' && row.itemIndex === activeMenuIndex)
+    : activeMenuIndex
+  const visibleMenuRows = isProjectMenu
+    ? menuRows.filter((row) => row.kind === 'year'
+      ? expanded
+      : expanded
+        ? row.year === expandedProjectYear
+        : row.itemIndex === activeMenuIndex)
+    : menuRows
+  const itemSpread = visibleMenuRows.length > 1
+    ? Math.min(ITEM_SPREAD, 280 / (visibleMenuRows.length - 1))
+    : ITEM_SPREAD
   const [prevExpanded, setPrevExpanded] = useState(expanded)
   if (prevExpanded !== expanded) {
     setPrevExpanded(expanded)
@@ -66,7 +129,8 @@ export default function SideNav() {
   if (prevRouteKey !== routeKey) {
     setPrevRouteKey(routeKey)
     setOpen(false)
-    if (!isHome) {
+    setExpandedProjectYear(activeProject?.year ?? null)
+    if (!isHome && !isProjectMenu) {
       const idx = SECTIONS.findIndex((section) => (
         section.routePrefix && pathname.startsWith(section.routePrefix)
       ))
@@ -143,9 +207,14 @@ export default function SideNav() {
   }, [isHome])
 
   function navigateTo(index: number) {
-    const section = SECTIONS[index]
+    const section = menuItems[index]
     setOpen(false)
     setHovered(false)
+
+    if (isProjectMenu) {
+      if (section) router.push(section.href)
+      return
+    }
 
     if (isHome) {
       if (section.id === 'home') {
@@ -171,37 +240,67 @@ export default function SideNav() {
     navigateTo(index)
   }
 
+  if (isProjectRoute && projectItems === undefined) return null
+
   return (
     <div ref={rootRef}>
       <nav
-        aria-label="Section navigation"
+        aria-label={isProjectMenu ? 'Project navigation' : 'Section navigation'}
         onMouseLeave={() => setHovered(false)}
-        className="z-sidenav pointer-events-none fixed right-6 top-[1.25rem] hidden h-[18rem] w-[17rem] md:block md:right-10 lg:right-14"
+        className="chrome-menu-line z-sidenav pointer-events-none fixed right-6 hidden h-[18rem] w-[17rem] md:block md:right-10 lg:right-14"
       >
-        {SECTIONS.map((section, index) => {
-          const isCurrent = index === currentIndex
-          const expandedY = index * ITEM_SPREAD
-          const distanceFromCurrent = Math.abs(index - currentIndex)
+        {menuRows.map((row) => {
+          const isYear = row.kind === 'year'
+          const itemIndex = isYear ? row.anchorIndex : row.itemIndex
+          const isCurrent = !isYear && itemIndex === activeMenuIndex
+          const rowPosition = visibleMenuRows.findIndex((visibleRow) => visibleRow.id === row.id)
+          const rowVisible = rowPosition !== -1
+          const expandedY = Math.max(0, rowPosition) * itemSpread
+          const distanceFromCurrent = Math.abs(rowPosition - activeMenuRowIndex)
           const y = expanded ? expandedY : 0
-          const delay = expanded ? index * 45 : collapseAnimating ? distanceFromCurrent * 70 : 0
-          const visible = expanded || isCurrent
+          const delay = expanded ? Math.max(0, rowPosition) * 45 : collapseAnimating ? distanceFromCurrent * 70 : 0
+          const visible = isProjectMenu ? rowVisible : expanded || isCurrent
           const transformDuration = expanded ? 1100 : collapseAnimating ? 1000 : 260
           const opacityDuration = expanded ? 950 : collapseAnimating ? 980 : 320
           const filterDuration = expanded ? 1000 : collapseAnimating ? 980 : 320
 
+          if (isYear) {
+            return (
+              <button
+                key={row.id}
+                type="button"
+                aria-expanded={expandedProjectYear === row.year}
+                onClick={() => setExpandedProjectYear((year) => year === row.year ? null : row.year)}
+                className="absolute right-0 top-0 flex w-full items-center justify-end gap-2 text-right focus-visible:outline-none"
+                style={{
+                  opacity: visible ? 1 : 0,
+                  pointerEvents: visible ? 'auto' : 'none',
+                  transform: `translate3d(0, calc(${y}px - 50%), 0)`,
+                  transition: reducedMotion
+                    ? 'opacity 180ms ease-out'
+                    : `transform ${transformDuration}ms ${NAV_EASE} ${delay}ms, opacity ${opacityDuration}ms ${NAV_EASE} ${delay}ms`,
+                }}
+              >
+                <span className="type-meta text-[0.6rem] font-semibold tracking-[0.22em] text-[#C9C9C9]/65 transition-colors duration-200 hover:text-[#F3F1EB]">
+                  {row.label}
+                </span>
+              </button>
+            )
+          }
+
           return (
             <button
-              key={section.id}
+              key={row.id}
               type="button"
               aria-current={isCurrent ? 'true' : undefined}
               aria-expanded={isCurrent ? expanded : undefined}
               onMouseEnter={isCurrent ? () => { setHovered(true); setOpen(true) } : undefined}
-              onClick={() => handleDesktopClick(index)}
+              onClick={() => handleDesktopClick(itemIndex)}
               className="group absolute right-0 top-0 flex items-center justify-end gap-2 whitespace-nowrap text-right focus-visible:outline-none"
               style={{
                 opacity: visible ? 1 : 0,
                 pointerEvents: visible ? 'auto' : 'none',
-                transform: `translate3d(0, ${y}px, 0)`,
+                transform: `translate3d(0, calc(${y}px - 50%), 0)`,
                 filter: reducedMotion ? 'none' : visible ? 'blur(0px)' : 'blur(2px)',
                 transition: reducedMotion
                   ? 'opacity 180ms ease-out, color 180ms ease-out'
@@ -210,20 +309,22 @@ export default function SideNav() {
             >
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full bg-[#37C6F4] transition-opacity duration-300 ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
+                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${isCurrent ? 'bg-[#A06B43] opacity-100' : 'bg-[#A06B43] opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
                   }`}
               />
               <span
                 className={`side-nav-label transition-[color,font-size,font-weight] duration-300 ${isCurrent
-                  ? 'font-bold text-[#37C6F4]'
-                  : 'font-semibold text-[#A06B43]/78 group-hover:text-[#37C6F4] group-focus-visible:text-[#37C6F4]'
+                  ? 'font-bold text-[#A06B43]'
+                  : 'font-semibold text-[#F3F1EB] group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]'
                   }`}
               >
-                {section.label}
+                {isProjectMenu && !expanded && isCurrent && activeProject
+                  ? activeProject.year
+                  : row.label}
               </span>
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full bg-[#37C6F4] transition-opacity duration-300 ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
+                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${isCurrent ? 'bg-[#A06B43] opacity-100' : 'bg-[#A06B43] opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
                   }`}
               />
             </button>
@@ -236,14 +337,18 @@ export default function SideNav() {
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls="mobile-side-nav-menu"
-        aria-label={open ? 'Close section menu' : 'Open section menu'}
-        className="z-sidenav-toggle group fixed right-5 top-3 flex max-w-[calc(100vw-2.5rem)] items-center justify-center gap-2 bg-transparent px-2 py-2 text-[#37C6F4] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60 md:hidden"
+        aria-label={open ? 'Close navigation menu' : isProjectMenu ? 'Open project menu' : 'Open section menu'}
+        className="chrome-menu-line z-sidenav-toggle group fixed right-5 flex -translate-y-1/2 max-w-[calc(100vw-2.5rem)] items-center justify-center gap-2 bg-transparent px-2 py-2 text-[#A06B43] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60 md:hidden"
       >
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#37C6F4]" />
-        <span className="type-label text-[#37C6F4] transition-colors duration-300 group-hover:text-[#37C6F4]">
-          {open ? 'Menu' : SECTIONS[currentIndex]?.label}
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />
+        <span className="type-label text-[#A06B43] transition-colors duration-300">
+          {open
+            ? 'Menu'
+            : isProjectMenu && activeProject
+              ? activeProject.year
+              : menuItems[activeMenuIndex]?.label}
         </span>
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#37C6F4]" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />
       </button>
 
       <div
@@ -253,24 +358,43 @@ export default function SideNav() {
         className={`z-sidenav-overlay md:hidden fixed inset-0 flex flex-col items-center justify-center gap-2 bg-[#0B0B0B]/97 backdrop-blur-lg transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
       >
-        {SECTIONS.map((section, index) => {
-          const isCurrent = index === currentIndex
+        {(isProjectMenu
+          ? menuRows.filter((row) => row.kind === 'year' || row.year === expandedProjectYear)
+          : menuRows
+        ).map((row) => {
+          if (row.kind === 'year') {
+            return (
+              <button
+                key={row.id}
+                type="button"
+                aria-expanded={expandedProjectYear === row.year}
+                onClick={() => setExpandedProjectYear((year) => year === row.year ? null : row.year)}
+                className="flex w-full max-w-xs items-center justify-center px-6 pt-5 first:pt-0"
+              >
+                <span className="type-meta text-[0.65rem] font-semibold tracking-[0.22em] text-[#C9C9C9]/65">
+                  {row.label}
+                </span>
+              </button>
+            )
+          }
+
+          const isCurrent = row.itemIndex === activeMenuIndex
 
           return (
             <button
-              key={section.id}
+              key={row.id}
               role="menuitem"
               aria-current={isCurrent ? 'true' : undefined}
-              onClick={() => navigateTo(index)}
+              onClick={() => navigateTo(row.itemIndex)}
               className={`flex items-center gap-3 px-6 py-4 transition-all duration-300 ease-out ${open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
                 }`}
-              style={{ transitionDelay: open ? `${index * 40}ms` : '0ms' }}
+              style={{ transitionDelay: open ? `${row.itemIndex * 40}ms` : '0ms' }}
             >
               <span
-                className={`type-title ${isCurrent ? 'text-[#37C6F4]' : 'font-semibold text-[#A06B43]/82'
+                className={`type-title transition-colors duration-300 ${isCurrent ? 'text-[#A06B43]' : 'font-semibold text-[#F3F1EB] hover:text-[#A06B43]'
                   }`}
               >
-                {section.label}
+                {row.label}
               </span>
             </button>
           )

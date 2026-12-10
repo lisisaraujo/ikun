@@ -20,6 +20,16 @@ export async function getAllProjects(): Promise<SanityProject[]> {
   )
 }
 
+export async function getProjectNavigationItems(): Promise<Array<{ title: string; slug: string; year: number }>> {
+  return sanityClient.fetch(
+    `*[_type == "project" && defined(slug.current)] | order(year desc, title asc) {
+      title,
+      "slug": slug.current,
+      year
+    }`
+  )
+}
+
 export async function getProjectBySlug(slug: string): Promise<SanityProject | null> {
   return sanityClient.fetch(
     `*[_type == "project" && slug.current == $slug][0] {
@@ -70,7 +80,8 @@ export async function getIronuPostBySlug(slug: string): Promise<IronuPost | null
 export async function getAboutPage(): Promise<AboutPage | null> {
   return sanityClient.fetch(
     `*[_type == "aboutPage" && _id == "aboutPage"][0] {
-      _id, bio, photo, photoCaption
+      _id, bio, photo, photoCaption,
+      team[] { _key, name, role, bio, photo, photoCredit }
     }`
   )
 }

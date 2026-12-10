@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import Arrow from '@/components/ui/Arrow'
 import { getAllIronuPosts, getIronuPostBySlug } from '@/lib/sanity/queries'
 import IronuPostContent from '@/components/features/ironu/IronuPostContent'
 import Container from '@/components/layout/Container'
@@ -44,9 +45,7 @@ export default async function IronuPostPage({ params }: Props) {
             href="/#ironu"
             className="type-meta pointer-events-auto inline-flex items-center gap-2 text-[#37C6F4] [@media(hover:hover)]:opacity-60 transition-opacity duration-200 hover:opacity-100"
           >
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth={2} aria-hidden="true">
-              <path d="M19 12H5M12 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Arrow direction="left" className="h-3.5 w-3.5" />
             Back
           </Link>
         </div>

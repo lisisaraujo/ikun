@@ -52,9 +52,7 @@ export default async function HomePage() {
         </div>
 
         {/* ── HERO + INTRO TEXT ────────────────────────────────── */}
-        <div className="pointer-events-none relative z-30 h-[162svh]">
-          <HeroStack playbackId={homeData?.heroMuxPlaybackId ?? null} />
-        </div>
+        <HeroStack playbackId={homeData?.heroMuxPlaybackId ?? null} />
 
         {/* ── ABOUT ────────────────────────────────────────────── */}
         {/* Wrapped in a plain, non-sticky div carrying the id: a `position:
@@ -63,7 +61,7 @@ export default async function HomePage() {
             quirk), which breaks SideNav's scrollTo-based jump once you're
             deeper in the page. This wrapper's offsetTop stays the true,
             stable document position, since it isn't sticky itself. */}
-        <div id="about" className="relative z-20 -mt-[100svh]">
+        <div id="about" className="relative z-20">
           <section className="home-section home-section-about home-flow-section relative flex flex-col justify-start">
             {about ? (
               <AboutContent

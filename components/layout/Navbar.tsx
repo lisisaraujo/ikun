@@ -65,17 +65,12 @@ export default function Navbar() {
     }
   }
 
+  if (pathname.startsWith('/projects/')) return null
+
   const logoSrc = (isHome && overHero) || overFooter ? '/ikun-logo-white.png' : '/ikun-logo-black.png'
-  const logoSizeClass = overFooter
-    ? 'h-16 md:h-20'
-    : isHome && overHero
-      ? 'h-28 md:h-32'
-      : isHome
-        ? 'h-20 md:h-24'
-        : 'h-28 md:h-32'
 
   return (
-    <div className="z-navbar fixed -top-2 left-1/2 pointer-events-none -translate-x-1/2">
+    <div className="logo-scroll-scale z-navbar fixed left-1/2 pointer-events-none">
       <Link
         href="/"
         aria-label="Home"
@@ -83,7 +78,7 @@ export default function Navbar() {
         className="block pointer-events-auto hover:opacity-70 transition-opacity duration-200"
       >
         <div
-          className={`transition-[height] duration-300 ease-out ${logoSizeClass}`}
+          className="h-28 md:h-32"
           style={{ width: 'auto', aspectRatio: '2421/1754' }}
         >
           <Image

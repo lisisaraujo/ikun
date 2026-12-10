@@ -1,25 +1,18 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useState } from 'react'
 import type { PortableTextBlock } from '@portabletext/types'
 import type { ReactNode } from 'react'
-import PortableText from '@/components/ui/PortableText'
-import { urlFor } from '@/lib/sanity/image'
-import type { AboutPage, SanityImage } from '@/types/sanity'
+import AboutSpread, { SpreadHeader } from './AboutSpread'
+import TeamSpread from './TeamSpread'
+import type { AboutPage } from '@/types/sanity'
 
 interface AboutContentProps {
   about: AboutPage
   companyText?: PortableTextBlock[]
 }
 
-type AboutPanel = {
-  id: 'company' | 'artist'
-  label: string
-  image?: SanityImage
-  imageAlt: string
-  content: PortableTextBlock[]
-}
+type PanelId = 'company' | 'artist' | 'team'
 
 type PortableTextChild = {
   _key?: string
@@ -28,29 +21,16 @@ type PortableTextChild = {
 
 const artistName = 'Mufutau Yusuf'
 
+const TABS: { id: PanelId; label: string }[] = [
+  { id: 'company', label: 'Ikùn' },
+  { id: 'artist', label: artistName },
+  { id: 'team', label: 'Team' },
+]
+
 export default function AboutContent({ about, companyText = [] }: AboutContentProps) {
-  const [activePanel, setActivePanel] = useState<AboutPanel['id']>('company')
-  const [displayedPanel, setDisplayedPanel] = useState<AboutPanel['id']>('company')
+  const [activePanel, setActivePanel] = useState<PanelId>('company')
+  const [displayedPanel, setDisplayedPanel] = useState<PanelId>('company')
   const [isTextVisible, setIsTextVisible] = useState(true)
-
-  const panels = useMemo<AboutPanel[]>(() => [
-    {
-      id: 'company',
-      label: 'Company',
-      image: about.photo,
-      imageAlt: about.photoCaption ?? 'IKUN',
-      content: companyText,
-    },
-    {
-      id: 'artist',
-      label: 'Mufutau Yusuf',
-      image: about.photo,
-      imageAlt: about.photoCaption ?? 'Mufutau Yusuf',
-      content: about.bio,
-    },
-  ], [about.bio, about.photo, about.photoCaption, companyText])
-
-  const displayed = panels.find((panel) => panel.id === displayedPanel) ?? panels[0]
 
   useEffect(() => {
     if (activePanel === displayedPanel) return
@@ -59,7 +39,7 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
     const swapTimer = window.setTimeout(() => {
       setDisplayedPanel(activePanel)
       setIsTextVisible(true)
-    }, 320)
+    }, 380)
 
     return () => {
       window.clearTimeout(fadeTimer)
@@ -67,10 +47,40 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
     }
   }, [activePanel, displayedPanel])
 
-  function renderCompanyText() {
+  const fadeClassName = `transition-[opacity,translate] duration-[400ms] ease-in-out ${isTextVisible ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`
+  // Center the section tabs across the full About spread.
+  const tabs = (
+    <div className="flex w-full flex-wrap items-baseline justify-center gap-x-6 gap-y-2" role="tablist" aria-label="About sections">
+      {TABS.map((tab) => {
+        const isActive = tab.id === activePanel
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => setActivePanel(tab.id)}
+            style={{ fontFamily: 'var(--font-heading)', letterSpacing: 'var(--type-display-tracking)' }}
+              className={`type-heading text-left transition-colors duration-400 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70 ${
+              isActive ? 'text-[#A06B43]' : 'text-[#F3F1EB] hover:text-[#A06B43]'
+            }`}
+          >
+            <span className="inline-flex items-center gap-2">
+              {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />}
+              <span>{tab.label}</span>
+              {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+
+  // Company copy links each mention of the artist's name to the artist tab.
+  function renderCompanyText(blocks: PortableTextBlock[]) {
     return (
-      <div className="about-editorial-text type-body text-[#F3F1EB]/88">
-        {displayed.content.map((block, blockIndex) => {
+      <>
+        {blocks.map((block, blockIndex) => {
           if (block._type !== 'block') return null
 
           const children = Array.isArray(block.children) ? (block.children as PortableTextChild[]) : []
@@ -99,71 +109,34 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
           })
 
           return (
-            <p key={block._key ?? blockIndex} className="mb-6 max-w-[62ch] last:mb-0">
+            <p key={block._key ?? blockIndex}>
               {nodes}
             </p>
           )
         })}
-      </div>
+      </>
     )
   }
 
   return (
     <div className="home-section-inner relative isolate mx-auto w-full max-w-[78rem] px-4 pt-2 sm:px-6 md:px-8 md:pt-3 lg:px-10 xl:px-12">
-      <div className="mx-auto w-full">
-        <div
-          className="about-panel-switch flex w-fit items-center gap-6"
-          role="tablist"
-          aria-label="About sections"
-        >
-          {panels.map((panel) => {
-            const isActive = panel.id === activePanel
-            return (
-              <button
-                key={panel.id}
-                type="button"
-                role="tab"
-                onClick={() => setActivePanel(panel.id)}
-                aria-label={`Show ${panel.label}`}
-                aria-selected={isActive}
-                className={`about-tab type-label py-3 text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70 ${
-                  isActive ? 'font-semibold text-[#F3F1EB]' : 'text-[#A06B43]/65 hover:text-[#A06B43]'
-                }`}
-              >
-                {panel.label}
-              </button>
-            )
-          })}
-        </div>
-
-        <div className={`about-editorial-layout mt-10 grid items-start gap-8 md:mt-14 md:grid-cols-[minmax(12rem,17rem)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[minmax(14rem,20rem)_minmax(0,1fr)] lg:gap-20 transition-[opacity,transform] duration-300 ease-out ${isTextVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
-          {displayed.image && (
-            <div className="about-editorial-portrait about-image-frame relative aspect-[4/5] w-full max-w-[17rem] overflow-hidden bg-[#0B0B0B] shadow-[0_28px_72px_-40px_rgba(11,11,11,0.9)] ring-1 ring-[#8B5F3C]/30">
-              <Image
-                src={urlFor(displayed.image).width(720).height(900).fit('crop').auto('format').url()}
-                alt={displayed.imageAlt}
-                fill
-                className="object-cover grayscale-[12%]"
-                sizes="(min-width: 1024px) 20rem, (min-width: 768px) 17rem, 100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/40 via-transparent to-transparent" />
-              <span className="about-image-tape" aria-hidden="true" />
-            </div>
-          )}
-
-          <div className="about-editorial-copy min-w-0 max-w-[68ch]">
-            {displayed.content.length > 0 ? (
-              displayed.id === 'company' ? (
-                renderCompanyText()
-              ) : (
-                <PortableText
-                  value={displayed.content}
-                  className="about-editorial-text type-body !max-w-none text-[#F3F1EB]/88 [&_p]:mb-6 [&_p:last-child]:mb-0"
-                />
-              )
-            ) : null}
-          </div>
-        </div>
+      {/* Header stays mounted across tab switches so tab focus is kept. */}
+      <div className="about-spread mx-auto mt-4 w-full md:mt-6">
+        <SpreadHeader title={tabs} />
+        {displayedPanel === 'team' ? (
+          <TeamSpread
+            members={about.team ?? []}
+            fadeClassName={fadeClassName}
+          />
+        ) : (
+          <AboutSpread
+            content={displayedPanel === 'company' ? companyText : about.bio}
+            image={about.photo}
+            imageAlt={about.photoCaption ?? (displayedPanel === 'company' ? 'IKUN' : artistName)}
+            renderText={displayedPanel === 'company' ? renderCompanyText : undefined}
+            fadeClassName={fadeClassName}
+          />
+        )}
       </div>
     </div>
   )

@@ -42,8 +42,8 @@ export default function HeroVideo({ playbackId }: HeroVideoProps) {
     }
   }
 
-  // Stops playback once the hero has scrolled fully out of view (it's sticky,
-  // so it would otherwise keep playing behind every other section forever),
+  // Stops playback once the hero has scrolled fully out of view (so it
+  // does not keep decoding off-screen),
   // and resumes it if scrolled back — unless the user paused it themselves.
   useEffect(() => {
     let raf = 0

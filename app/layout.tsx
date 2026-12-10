@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar'
 import SideNav from '@/components/layout/SideNav'
 import BackgroundPattern from '@/components/layout/BackgroundPattern'
 import CursorGlow from '@/components/layout/CursorGlow'
+import LogoScrollScale from '@/components/layout/LogoScrollScale'
 import Footer from '@/components/layout/Footer'
 import FooterVisibility from '@/components/layout/FooterVisibility'
 import { SITE_NAME, SITE_TAGLINE } from '@/constants/site'
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-full flex-col text-[#8B5F3C]" suppressHydrationWarning>
         <BackgroundPattern />
         <CursorGlow />
+        <LogoScrollScale />
         <Navbar />
         <SideNav />
         <main className="flex-1">{children}</main>

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import Arrow from '@/components/ui/Arrow'
 import { urlFor } from '@/lib/sanity/image'
 import type { IronuPost } from '@/types/sanity'
 
@@ -78,9 +79,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
                   className="type-label group inline-flex items-center gap-2 text-[#A06B43] transition-colors duration-300 hover:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60"
                 >
                   See all posts
-                  <svg viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
-                    <path d="M4 10h11M10 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </>

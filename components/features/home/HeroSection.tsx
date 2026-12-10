@@ -1,17 +1,13 @@
-import { forwardRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-const HeroSection = forwardRef<HTMLElement, { children: ReactNode }>(function HeroSection({ children }, ref) {
+// Full-viewport hero that scrolls away with the page like any other section.
+export default function HeroSection({ children }: { children: ReactNode }) {
   return (
     <section
-      ref={ref}
       id="hero"
-      className="pointer-events-auto sticky top-0 z-30 h-[min(100svh,52rem)] bg-[#0B0B0B] will-change-[transform]"
+      className="relative z-30 h-[100svh] w-full bg-[#0B0B0B]"
     >
       {children}
     </section>
   )
-})
-
-HeroSection.displayName = 'HeroSection'
-
-export default HeroSection
+}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Arrow from '@/components/ui/Arrow'
 import { urlFor } from '@/lib/sanity/image'
 import type { SanityImage, GalleryImage } from '@/types/sanity'
 
@@ -10,16 +10,12 @@ interface ProjectGalleryHeroProps {
   title: string
   coverImage: SanityImage | null
   images: GalleryImage[]
-  backHref: string
-  backLabel: string
 }
 
 export default function ProjectGalleryHero({
   title,
   coverImage,
   images,
-  backHref,
-  backLabel,
 }: ProjectGalleryHeroProps) {
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
@@ -84,23 +80,10 @@ export default function ProjectGalleryHero({
         {hasGallery && (
           <button
             onClick={() => { setIndex(0); setOpen(true) }}
-            aria-label={`Open gallery — ${total} photos`}
-            className="absolute inset-0 z-10 w-full h-full cursor-pointer focus:outline-none"
+            aria-label="Open gallery"
+            className="absolute inset-0 z-10 w-full h-full focus:outline-none"
           />
         )}
-
-        {/* Back link shares the top navigation row with the logo and menu. */}
-        <div className="absolute left-6 top-5 z-30 md:left-10 md:top-4 lg:left-16">
-          <Link
-            href={backHref}
-            className="inline-flex items-center gap-2 text-[#A06B43] [@media(hover:hover)]:opacity-60 hover:opacity-100 text-xs uppercase tracking-widest transition-colors duration-200 hover:text-[#F3F1EB]"
-          >
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none stroke-2" aria-hidden="true">
-              <path d="M19 12H5M12 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            {backLabel}
-          </Link>
-        </div>
 
         {/* Gallery indicator — bottom right */}
         {hasGallery && (
@@ -111,7 +94,7 @@ export default function ProjectGalleryHero({
               <rect x="1" y="11" width="8" height="8" rx="0.5" />
               <rect x="11" y="11" width="8" height="8" rx="0.5" />
             </svg>
-            {total} photos
+            Gallery
           </div>
         )}
 
@@ -162,9 +145,7 @@ export default function ProjectGalleryHero({
                 aria-label="Previous photo"
                 className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 text-[#A06B43] [@media(hover:hover)]:opacity-70 hover:opacity-100 transition-colors duration-200 hover:text-[#F3F1EB]"
               >
-                <svg viewBox="0 0 24 24" className="w-8 h-8 stroke-current fill-none stroke-2" aria-hidden="true">
-                  <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Arrow direction="left" className="h-8 w-8" />
               </button>
             )}
 
@@ -175,9 +156,7 @@ export default function ProjectGalleryHero({
                 aria-label="Next photo"
                 className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 text-[#A06B43] [@media(hover:hover)]:opacity-70 hover:opacity-100 transition-colors duration-200 hover:text-[#F3F1EB]"
               >
-                <svg viewBox="0 0 24 24" className="w-8 h-8 stroke-current fill-none stroke-2" aria-hidden="true">
-                  <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Arrow direction="right" className="h-8 w-8" />
               </button>
             )}
           </div>

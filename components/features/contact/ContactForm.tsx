@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Arrow from '@/components/ui/Arrow'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -89,9 +90,7 @@ export default function ContactForm() {
       >
         {status === 'loading' ? 'Sending…' : 'Send Message'}
         {status !== 'loading' && (
-          <svg viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-2 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
-            <path d="M4 10h11M10 5l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
         )}
       </button>
     </form>

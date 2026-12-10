@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import Arrow from '@/components/ui/Arrow'
 import { urlFor } from '@/lib/sanity/image'
 import type { SanityProject } from '@/types/sanity'
 
@@ -46,7 +47,7 @@ function FittedProjectTitle({ title }: { title: string }) {
   return (
     <h3
       ref={titleRef}
-      className="project-card-title type-feature min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[#F3F1EB] transition-colors duration-300 group-hover:text-[#A06B43]"
+      className="project-card-title type-feature w-full min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-center text-[#F3F1EB] transition-colors duration-500 group-hover:text-[#A06B43]"
     >
       {title}
     </h3>
@@ -102,38 +103,33 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
       onWheel={handleWheel}
     >
       <div className="relative">
-        <div className="mb-7 flex items-end justify-between gap-6">
-          <p className="type-meta text-[#A06B43]/78">Selected work</p>
-        </div>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8 lg:gap-10">
           {visibleProjects.map((project) => {
             const coverUrl = project.coverImage
-              ? urlFor(project.coverImage).width(1200).height(780).fit('crop').auto('format').url()
+              ? urlFor(project.coverImage).width(1200).height(1200).fit('crop').auto('format').url()
               : null
 
             return (
               <Link
                 key={project._id}
                 href={`/projects/${project.slug.current}`}
-                className="spotlight-hover project-card-frame group relative block bg-[#0B0B0B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70"
+                className="project-card-frame group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70"
               >
-                <div className="relative aspect-[1.32/1] min-h-[18rem] md:min-h-[26rem] lg:min-h-[31rem]">
+                <div className="relative aspect-square w-full overflow-hidden bg-[#0B0B0B]">
                   {coverUrl ? (
                     <Image
                       src={coverUrl}
                       alt={project.coverImage?.alt || project.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 767px) 100vw, 50vw"
                       className="object-cover opacity-80 grayscale-[18%] transition-[opacity,filter] duration-700 ease-out group-hover:opacity-100 group-hover:grayscale-0"
                     />
                   ) : (
                     <div className="absolute inset-0 bg-[#111827]" />
                   )}
-
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,11,0.08)_0%,rgba(11,11,11,0.14)_45%,rgba(11,11,11,0.78)_100%)]" />
-                  <div className="absolute inset-x-0 bottom-[8%] md:bottom-[10%]">
-                    <div className="project-card-copy min-w-0 px-4 py-4 md:px-5 md:py-5">
-                      <p className="type-meta mb-2 font-medium text-[#A06B43]/80 transition-colors duration-300 group-hover:text-[#A06B43]">
+                  <div className="absolute inset-x-0 top-1/2 z-10 flex min-w-0 -translate-y-1/2 justify-center text-center">
+                    <div className="project-card-caption flex w-full min-w-0 flex-col items-center px-5 py-3 text-center backdrop-blur-[2px] md:py-4">
+                      <p className="type-meta mb-1 text-center font-medium text-[#A06B43]/62">
                         {project.year}
                       </p>
                       <FittedProjectTitle title={project.title} />
@@ -151,21 +147,17 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
             type="button"
             onClick={() => goToPage(-1)}
             aria-label="Previous projects"
-            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
+            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#F3F1EB] focus-visible:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[2.4] transition-transform duration-300 group-hover:-translate-x-0.5 md:h-7 md:w-7" aria-hidden="true">
-              <path d="M15 6l-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Arrow direction="left" className="h-6 w-6 transition-transform duration-300 group-hover:-translate-x-0.5 md:h-7 md:w-7" />
           </button>
           <button
             type="button"
             onClick={() => goToPage(1)}
             aria-label="Next projects"
-            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
+            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#F3F1EB] focus-visible:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[2.4] transition-transform duration-300 group-hover:translate-x-0.5 md:h-7 md:w-7" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Arrow className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-0.5 md:h-7 md:w-7" />
           </button>
           </div>
         )}

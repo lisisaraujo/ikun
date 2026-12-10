@@ -96,12 +96,22 @@ export interface IronuPost {
   body?: PortableTextBlock[]
 }
 
+export interface TeamMember {
+  _key: string
+  name: string
+  role?: string
+  bio?: string
+  photo?: SanityImage
+  photoCredit?: string
+}
+
 // About Page (singleton)
 export interface AboutPage {
   _id: string
   bio: PortableTextBlock[]
   photo?: SanityImage
   photoCaption?: string
+  team?: TeamMember[]
 }
 
 // Home Page (singleton)

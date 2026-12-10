@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import Arrow from '@/components/ui/Arrow'
 import { getAllProjects, getProjectBySlug } from '@/lib/sanity/queries'
 import { portableTextToPlainText } from '@/lib/portableTextToPlainText'
 import PortableText from '@/components/ui/PortableText'
@@ -47,99 +48,60 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
 
-  const [project, allProjects] = await Promise.all([
-    getProjectBySlug(slug),
-    getAllProjects(),
-  ])
+  const project = await getProjectBySlug(slug)
 
   if (!project) notFound()
 
-  // Ordered `year desc` (see getAllProjects), same convention as the
-  // Ìrònú detail page's Older/Newer nav.
-  const idx         = allProjects.findIndex((p) => p.slug.current === slug)
-  const olderProject = idx < allProjects.length - 1 ? allProjects[idx + 1] : null
-  const newerProject = idx > 0                       ? allProjects[idx - 1] : null
-
   return (
-    <div className="detail-page bg-[#8B5F3C] min-h-screen">
-      {/* Hero — clickable cover that opens gallery lightbox */}
-      <ProjectGalleryHero
-        title={project.title}
-        coverImage={project.coverImage ?? null}
-        images={project.images ?? []}
-        backHref="/#projects"
-        backLabel="Back"
-      />
+    <div className="detail-page min-h-screen bg-[#1C2433] text-[#F3F1EB]">
+      <div className="chrome-menu-line z-navbar fixed left-6 -translate-y-1/2 md:left-10 lg:left-16">
+        <Link
+          href="/#projects"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A06B43] transition-colors duration-200 hover:text-[#A06B43]"
+        >
+          <Arrow direction="left" className="h-3.5 w-3.5" />
+          Back
+        </Link>
+      </div>
 
-      {/* Body */}
-      <Container className="project-detail-content py-20 md:py-28">
-        <header className="project-detail-header mb-14 grid gap-5 border-b border-[#1C2433]/20 pb-10 md:mb-20 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10 md:pb-14">
-          {project.year && (
-            <p className="type-meta pt-2 text-[#1C2433]/70">
-              {project.year}
-            </p>
-          )}
-          <h1 className="type-display max-w-5xl text-[#1C2433]">
-            {project.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:col-start-2">
-            <p className="type-meta text-[#1C2433]/58">Selected work / {project.year}</p>
-            <a
-              href={`mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Enquiry about ${project.title}`)}`}
-              className="type-label text-[#1C2433] transition-colors duration-200 hover:text-[#37C6F4]"
-            >
-              Enquire about this work <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </header>
-
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.55fr)_minmax(15rem,0.7fr)] lg:gap-20">
-          {/* Main column */}
-          <div className="lg:col-span-2 space-y-12">
-            {/* Featured note — a highlighted recognition (e.g. an Aerowaves
-                selection), set apart from the main description below it */}
+      {/* Title and project details */}
+      <Container className="project-detail-intro pt-20 md:pt-28">
+        <header className="project-detail-header grid gap-8 pb-10 md:grid-cols-[minmax(0,1fr)_18rem] md:gap-10 md:pb-14">
+          <div className="min-w-0">
+            <h1 className="type-display max-w-5xl text-[#F3F1EB]">
+              {project.title}
+            </h1>
             {project.featuredNote && (
-              <div className="border-l-2 border-[#37C6F4] pl-5 type-body italic text-[#1C2433]/80">
+              <blockquote className="relative mt-8 max-w-3xl py-1 md:mt-10">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-1 -top-8 font-heading text-6xl leading-none text-[#A06B43]/75"
+                >
+                  “
+                </span>
                 <PortableText
                   value={project.featuredNote}
-                  className="[&_a]:text-[#1C2433] [&_strong]:text-[#1C2433] [&_blockquote]:border-[#1C2433]"
+                  className="type-body max-w-2xl text-lg font-normal italic text-[#A06B43] md:text-xl [&_p]:mb-0 [&_p]:leading-relaxed [&_a]:text-[#A06B43] [&_strong]:!font-normal [&_strong]:!text-[#A06B43] [&_blockquote]:!border-l-0 [&_blockquote]:!ml-0 [&_blockquote]:!pl-0"
                 />
-              </div>
+              </blockquote>
             )}
+          </div>
 
-            {/* Description */}
-            <PortableText
-              value={project.description}
-              className="type-body text-[#1C2433]/80 [&_a]:text-[#1C2433] [&_strong]:text-[#1C2433] [&_blockquote]:border-[#1C2433]"
-            />
-
-            {/* Video */}
-            {project.videoUrl && (
-              <section>
-                <h2 className="type-label mb-6 text-[#1C2433]">
-                  Video
-                </h2>
-                <YoutubeEmbed url={project.videoUrl} title={project.title} />
-              </section>
-            )}
-
-            {/* Performance dates */}
+          <aside className="space-y-6 md:pt-2">
             {project.performanceDates && project.performanceDates.length > 0 && (
               <section>
-                <h2 className="type-label mb-6 text-[#1C2433]">
+                <h2 className="type-label mb-4 text-[#F3F1EB]">
                   Performance Dates
                 </h2>
-                <ul className="divide-y divide-[#1C2433]/20">
+                <ul className="divide-y divide-[#F3F1EB]/20">
                   {project.performanceDates.map((pd) => (
-                    <li key={pd._key} className="py-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <span className="type-feature text-[#1C2433]">{pd.label}</span>
-                        <time className="type-small whitespace-nowrap text-[#1C2433]/55 tabular-nums">
-                          {formatPerformanceDate(pd)}
-                        </time>
-                      </div>
+                    <li key={pd._key} className="py-3">
+                      <span className="type-feature text-[#F3F1EB]">{pd.label}</span>
+                      <time className="type-small mt-1 block whitespace-nowrap text-[#F3F1EB]/60 tabular-nums">
+                        {formatPerformanceDate(pd)}
+                      </time>
                       {(pd.venue || pd.city || pd.country) && (
-                        <p className="type-small mt-1 text-[#1C2433]/60">
+                        <p className="type-small mt-1 text-[#F3F1EB]/70">
                           {[pd.venue, pd.city, pd.country].filter(Boolean).join(' · ')}
                         </p>
                       )}
@@ -148,23 +110,62 @@ export default async function ProjectPage({ params }: Props) {
                 </ul>
               </section>
             )}
+            <a
+              href={`mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Enquiry about ${project.title}`)}`}
+              className="type-label inline-flex items-center text-[#A06B43] transition-colors duration-200 hover:text-[#37C6F4]"
+            >
+              Enquire about this work <Arrow className="ml-2 inline-block h-4 w-4 align-middle" />
+            </a>
+          </aside>
+        </header>
+      </Container>
+
+      {/* Gallery follows the title and project details */}
+      <ProjectGalleryHero
+        title={project.title}
+        coverImage={project.coverImage ?? null}
+        images={project.images ?? []}
+      />
+
+      {/* Body */}
+      <Container className="project-detail-content py-20 md:py-28">
+
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1.55fr)_minmax(15rem,0.7fr)] lg:gap-20">
+          {/* Main column */}
+          <div className="lg:col-span-2 space-y-12">
+            {/* Description */}
+            <PortableText
+              value={project.description}
+              className="type-body text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
+            />
+
+            {/* Video */}
+            {project.videoUrl && (
+              <section>
+                <h2 className="type-label mb-6 text-[#F3F1EB]">
+                  Video
+                </h2>
+                <YoutubeEmbed url={project.videoUrl} title={project.title} />
+              </section>
+            )}
+
           </div>
 
           {/* Sidebar */}
           <aside className="lg:col-span-1 space-y-10">
             {/* Credits */}
             {project.credits && project.credits.length > 0 && (
-              <section className="border-t border-[#1C2433]/20 pt-6">
-                <h2 className="type-label mb-6 text-[#1C2433]">
+              <section className="border-t border-[#F3F1EB]/20 pt-6">
+                <h2 className="type-label mb-6 text-[#F3F1EB]">
                   Credits
                 </h2>
                 <dl className="space-y-3">
                   {project.credits.map((credit) => (
                     <div key={credit._key} className="flex flex-col gap-0.5">
-                      <dt className="type-meta text-[#1C2433]/50">
+                      <dt className="type-meta text-[#A06B43]/80">
                         {credit.role}
                       </dt>
-                      <dd className="type-small text-[#1C2433]">{credit.name}</dd>
+                      <dd className="type-small text-[#F3F1EB]">{credit.name}</dd>
                     </div>
                   ))}
                 </dl>
@@ -173,13 +174,13 @@ export default async function ProjectPage({ params }: Props) {
 
             {/* Commissioned / produced by */}
             {project.commissionedBy && (
-              <section className="border-t border-[#1C2433]/20 pt-6">
-                <h2 className="type-label mb-6 text-[#1C2433]">
+              <section className="border-t border-[#F3F1EB]/20 pt-6">
+                <h2 className="type-label mb-6 text-[#F3F1EB]">
                   Commissioned / Produced By
                 </h2>
                 <PortableText
                   value={project.commissionedBy}
-                  className="type-small text-[#1C2433]/70 [&_a]:text-[#1C2433] [&_strong]:text-[#1C2433] [&_blockquote]:border-[#1C2433]"
+                  className="type-small text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
                 />
               </section>
             )}
@@ -187,38 +188,6 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </Container>
 
-      {/* Prev / Next — same pattern as the Ìrònú detail page, in place of a
-          redundant second "back" link (the hero above already has one). */}
-      <div className="mt-4 bg-[#8B5F3C] text-[#1C2433]">
-        <Container className="py-14">
-          <div className="project-detail-nav grid grid-cols-2 gap-8">
-            <div>
-              {olderProject && (
-                <Link href={`/projects/${olderProject.slug.current}`} className="group block pt-4 transition-colors duration-200">
-                  <p className="type-meta mb-2 text-[#1C2433]/65 transition-colors duration-200 group-hover:text-[#37C6F4]">
-                    ← Older
-                  </p>
-                  <p className="type-heading text-[#1C2433] transition-colors duration-200 group-hover:text-[#F3F1EB] line-clamp-2">
-                    {olderProject.title}
-                  </p>
-                </Link>
-              )}
-            </div>
-            <div className="text-right">
-              {newerProject && (
-                <Link href={`/projects/${newerProject.slug.current}`} className="group block pt-4 transition-colors duration-200">
-                  <p className="type-meta mb-2 text-[#1C2433]/65 transition-colors duration-200 group-hover:text-[#37C6F4]">
-                    Newer →
-                  </p>
-                  <p className="type-heading text-[#1C2433] transition-colors duration-200 group-hover:text-[#F3F1EB] line-clamp-2">
-                    {newerProject.title}
-                  </p>
-                </Link>
-              )}
-            </div>
-          </div>
-        </Container>
-      </div>
     </div>
   )
 }
