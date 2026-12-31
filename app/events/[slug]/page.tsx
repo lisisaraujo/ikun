@@ -84,9 +84,17 @@ export default async function EventPage({ params }: Props) {
           </aside>
         </header>
 
-        <div className="grid gap-12 pt-12 md:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.65fr)] md:gap-20 md:pt-16">
+        <div className="grid gap-12 pt-12 md:grid-cols-2 md:gap-20 md:pt-16">
+          <div className="order-2 self-center md:order-1">
+            {event.description ? (
+              <p className="type-body max-w-[38rem] whitespace-pre-line text-[#F3F1EB]/80">{event.description}</p>
+            ) : (
+              <p className="type-body text-[#F3F1EB]/60">More information about this event will be announced soon.</p>
+            )}
+          </div>
+
           {imageUrl ? (
-            <figure className="relative overflow-hidden bg-[#1C2433]">
+            <figure className="relative order-1 overflow-hidden bg-[#1C2433] md:order-2">
               <Image
                 src={imageUrl}
                 alt={event.title}
@@ -98,18 +106,10 @@ export default async function EventPage({ params }: Props) {
               <ImageCredit image={event.image} />
             </figure>
           ) : (
-            <div className="flex min-h-64 items-center justify-center bg-[#1C2433] px-8 text-center md:min-h-96">
+            <div className="order-1 flex min-h-64 items-center justify-center bg-[#1C2433] px-8 text-center md:order-2 md:min-h-96">
               <p className="type-meta text-[#C9C9C9]/60">Event image coming soon</p>
             </div>
           )}
-
-          <div className="self-center">
-            {event.description ? (
-              <p className="type-body max-w-[38rem] whitespace-pre-line text-[#F3F1EB]/80">{event.description}</p>
-            ) : (
-              <p className="type-body text-[#F3F1EB]/60">More information about this event will be announced soon.</p>
-            )}
-          </div>
         </div>
       </Container>
     </main>
