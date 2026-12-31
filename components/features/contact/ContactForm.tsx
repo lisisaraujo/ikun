@@ -6,10 +6,10 @@ import Arrow from '@/components/ui/Arrow'
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
 const fieldClass =
-  'type-small w-full border-0 border-b border-[#8B5F3C]/26 bg-transparent py-3 text-[#F3F1EB] placeholder-[#A06B43]/70 transition-colors duration-300 focus:border-[#37C6F4] focus:outline-none'
+  'type-small w-full border-0 border-b border-[#C9C9C9]/30 bg-transparent py-3 text-[#F3F1EB] placeholder-[#C9C9C9]/60 transition-colors duration-300 focus:border-[#A06B43] focus:outline-none'
 
 const labelClass =
-  'type-meta mb-1 block text-[#A06B43]/58'
+  'type-meta mb-1 block text-[#C9C9C9]/76'
 
 export default function ContactForm() {
   const [status, setStatus]     = useState<Status>('idle')
@@ -44,7 +44,7 @@ export default function ContactForm() {
 
   if (status === 'success') {
     return (
-        <p className="type-small border-b border-[#8B5F3C]/26 py-6 text-[#F3F1EB]/86">
+        <p className="type-small border-b border-[#C9C9C9]/30 py-6 text-[#F3F1EB]/86">
         Thank you — your message has been sent.
       </p>
     )
@@ -86,7 +86,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="type-label group inline-flex items-center gap-2 text-[#A06B43] transition-colors duration-300 hover:text-[#37C6F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 disabled:opacity-40"
+        className="type-label group inline-flex items-center gap-2 text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 disabled:opacity-40"
       >
         {status === 'loading' ? 'Sending…' : 'Send Message'}
         {status !== 'loading' && (

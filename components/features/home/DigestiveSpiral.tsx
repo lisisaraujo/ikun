@@ -11,33 +11,33 @@ function SimpleDigestiveSpiral({ className = '' }: { className?: string }) {
           <feGaussianBlur stdDeviation="7" />
         </filter>
       </defs>
-      <g fill="none" stroke="#8B5F3C" strokeLinecap="round">
+      <g fill="none" stroke="#1C2433" strokeLinecap="round">
         <path
           d="M72 36c35-18 82-1 96 38 15 42-6 86-46 100-37 13-80-2-96-38-13-31 0-68 31-83 28-14 63-5 78 21 15 25 8 57-15 73-21 14-51 11-68-8"
-          strokeOpacity={0.34}
+          strokeOpacity={1}
           strokeWidth={5.8}
         />
         <path
           d="M91 70c22-4 44 11 48 33 4 23-11 46-34 51-20 4-40-7-48-25"
-          strokeOpacity={0.24}
+          strokeOpacity={0.8}
           strokeWidth={9}
         />
         <path
           d="M52 120c-8-24 3-52 26-64"
-          strokeOpacity={0.18}
+          strokeOpacity={0.6}
           strokeWidth={12}
         />
       </g>
       <path
         d="M82 88c17-17 47-11 58 10 12 24-5 53-32 57-21 3-42-10-48-29-5-14 3-29 22-38Z"
-        fill="#8B5F3C"
-        opacity={0.07}
+        fill="#1C2433"
+        opacity={0.5}
         filter="url(#digestive-core-blur)"
       />
       <path
         d="M96 99c10-9 27-5 33 7 6 13-3 28-18 31-12 2-24-5-28-16-3-8 2-17 13-22Z"
         fill="#37C6F4"
-        opacity={0.035}
+        opacity={0.045}
         filter="url(#digestive-core-blur)"
       />
     </svg>

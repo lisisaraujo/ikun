@@ -120,14 +120,15 @@
 @theme inline {
   /* Colors */
   --color-ikun-offwhite:  #F3F1EB;  /* primary background */
-  --color-ikun-black:     #0B0B0B;  /* primary text */
-  --color-ikun-navy:      #1C2433;  /* footer, dark sections */
+  --color-ikun-black:     #000000;  /* primary text, footer, dark sections */
+  --color-ikun-navy:      #1C2433;  /* spirals, glows and panels on black; text on brown/light pages */
+  --color-ikun-brown-light: #A06B43; /* links, hover, focus, selected items on black */
   --color-ikun-brown:     #8B5F3C;  /* accents, markers, hover — warm detail */
-  --color-ikun-blue:      #37C6F4;  /* hero accent, logo hover, social icons — use sparingly */
+  --color-ikun-blue:      #37C6F4;  /* rare spark: cursor dot, highlighted text — use sparingly */
   --color-ikun-grey:      #C9C9C9;  /* captions, meta, borders */
 
   /* Legacy aliases kept so existing [#HEX] inline classes still resolve */
-  --color-brand-black:    #0B0B0B;
+  --color-brand-black:    #000000;
   --color-brand-navy:     #1C2433;
   --color-brand-brown:    #8B5F3C;
   --color-brand-blue:     #37C6F4;
@@ -144,6 +145,9 @@
    more room to lead. Components should use these semantic classes instead
    of introducing their own responsive font-size values. */
 :root {
+  /* The site's ray of navy light; used through the .light-ray class. */
+  --light-ray: linear-gradient(to bottom, transparent, rgba(28, 36, 51, 0.3) 25%, rgba(28, 36, 51, 0.85) 50%, rgba(28, 36, 51, 0.3) 75%, transparent);
+
   --type-display-size: clamp(2.35rem, 4vw, 4.5rem);
   --type-title-size: clamp(1.85rem, 2.45vw, 2.75rem);
   --type-heading-size: clamp(1.25rem, 1.6vw, 1.6rem);
@@ -176,6 +180,13 @@
   --home-section-height: 66svh;
   --home-section-gap: clamp(2.5rem, 5vw, 6rem);
   --content-measure: 68ch;
+}
+
+/* A fuller beam on wider screens, where it only shows on hover. */
+@media (min-width: 768px) {
+  :root {
+    --light-ray: linear-gradient(to bottom, transparent, rgba(28, 36, 51, 0.43) 25%, rgb(28, 36, 51) 48%, rgb(28, 36, 51) 52%, rgba(28, 36, 51, 0.43) 75%, transparent);
+  }
 }
 
 @layer components {
@@ -336,63 +347,52 @@
     max-width: var(--content-measure);
   }
 
-  /* Ikùn's interaction signature: focus arrives as a soft directional light
-     instead of a hard hover panel. Keep the effect behind the content so it
-     can be reused on cards without changing their layout. */
-  .spotlight-hover {
+  /* A horizontal ray of navy light behind an element, across the full screen
+     width (or up to the edge of a photo that clips it). Appears on hover and
+     focus, of the element or of a parent `group`; add `is-lit` to keep it on. */
+  .light-ray {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
   }
 
-  .spotlight-hover::before {
+  .light-ray::after {
     position: absolute;
-    inset: -16% -5%;
-    z-index: 0;
-    background: radial-gradient(ellipse 58% 88% at 16% 50%, rgba(160, 107, 67, 0.28) 0%, rgba(160, 107, 67, 0.12) 38%, transparent 74%);
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: calc(100% + 3rem);
+    background: var(--light-ray);
+    content: '';
     opacity: 0;
     pointer-events: none;
+    transform: translate(-50%, -50%);
     transition: opacity 500ms ease;
-    content: '';
   }
 
-  .spotlight-hover:hover::before,
-  .spotlight-hover:focus::before,
-  .spotlight-hover:focus-within::before {
+  .light-ray.is-lit::after,
+  .light-ray:hover::after,
+  .light-ray:focus-visible::after,
+  .group:hover .light-ray::after,
+  .group:focus-visible .light-ray::after {
     opacity: 1;
   }
 
-  .project-card-caption {
-    position: relative;
-    isolation: isolate;
-    background-color: rgba(160, 107, 67, 0.24);
-  }
-
-  .project-card-caption::before {
+  /* Keeps text readable over any photo without a visible bar. Reaches past the
+     caption and fades out at both ends. */
+  .photo-shade::before {
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: radial-gradient(ellipse 58% 88% at 16% 50%, rgba(160, 107, 67, 0.28) 0%, rgba(160, 107, 67, 0.12) 38%, transparent 74%);
-    opacity: 0;
+    inset: -4.5rem 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.32) 25%, rgba(0, 0, 0, 0.66) 42%, rgba(0, 0, 0, 0.66) 58%, rgba(0, 0, 0, 0.32) 75%, transparent 100%);
     pointer-events: none;
-    transition: opacity 500ms ease;
     content: '';
   }
 
-  .project-card-frame:hover .project-card-caption::before,
-  .project-card-frame:focus-visible .project-card-caption::before,
-  .project-card-frame:focus-within .project-card-caption::before {
-    opacity: 1;
-  }
-
-  .project-card-caption > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .spotlight-hover > * {
-    position: relative;
-    z-index: 1;
+  /* Deep-space light behind the homepage spirals. Reaches full transparency
+     before its box ends, so it never draws an edge on the black. */
+  .navy-glow {
+    background: radial-gradient(closest-side, rgba(28, 36, 51, 0.6) 0%, rgba(28, 36, 51, 0.36) 40%, rgba(28, 36, 51, 0.12) 70%, transparent 92%);
   }
 
   .editorial-frame {
@@ -401,19 +401,6 @@
 
   .project-card-frame {
     clip-path: none;
-  }
-
-  .event-card-frame {
-    clip-path: none;
-  }
-
-  .event-card-copy {
-    background: transparent;
-  }
-
-  .event-card-copy.spotlight-hover::before {
-    inset: -42% -5%;
-    background: radial-gradient(ellipse 68% 108% at 30% 50%, rgba(160, 107, 67, 0.28) 0%, rgba(160, 107, 67, 0.12) 48%, transparent 82%);
   }
 
   .about-image-frame {
@@ -526,12 +513,12 @@
    reserved for future partner content. */
 .footer-detail-shell .site-footer {
   min-height: auto;
-  background: var(--color-ikun-navy);
+  background: var(--color-ikun-black);
   color: #C9C9C9;
 }
 
 .footer-detail-shell .site-footer > .absolute {
-  background-color: var(--color-ikun-navy) !important;
+  background-color: var(--color-ikun-black) !important;
 }
 
 .footer-detail-shell .site-footer > .flex-1 {
@@ -551,7 +538,7 @@
 }
 
 .footer-detail-shell .site-footer a:hover {
-  color: var(--color-ikun-cyan);
+  color: var(--color-ikun-brown-light);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -699,13 +686,13 @@
   top: var(--spread-figure-top);
   left: 50%;
   z-index: 0;
-  width: calc(var(--spread-figure-w) + 10rem);
-  height: calc(var(--spread-figure-h) + 6rem);
-  background: radial-gradient(ellipse at center, rgba(139, 95, 60, 0.52) 0%, rgba(139, 95, 60, 0.38) 42%, rgba(139, 95, 60, 0.2) 68%, transparent 86%);
+  width: calc(var(--spread-figure-w) + 34rem);
+  height: calc(var(--spread-figure-h) + 21rem); /* fades out before the hero video above */
+  background: radial-gradient(closest-side, rgba(28, 36, 51, 1) 0%, rgba(28, 36, 51, 1) 36%, rgba(28, 36, 51, 0.6) 54%, rgba(28, 36, 51, 0.22) 76%, transparent 100%);
   content: '';
   filter: blur(0.75rem);
   pointer-events: none;
-  transform: translate(-50%, -1.5rem);
+  transform: translate(-50%, -10.5rem);
 }
 
 .artist-spread-column {
@@ -772,26 +759,79 @@
   ) border-box;
 }
 
-/* Team tab: collaborators span both columns as a two-up editorial list. */
-.team-spread-list {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--spread-gap);
-  row-gap: 3rem;
-  margin-top: 1rem;
+/* Team tab: a row of names under the tab, then one profile at a time.
+   TeamSpread.tsx sets the row's left margin to line it up with the tab. */
+.team-names {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  transform: translateX(-0.7rem); /* the first letter, not its dot, meets the line */
+  margin-block: -0.9rem 2.25rem;
+}
+
+/* Phones: centred like the tabs above. */
+.team-names[data-centred] {
+  justify-content: center;
+  transform: none;
+}
+
+/* The names surface one after another, then the profile. */
+.team-name {
+  animation: fadeIn 1150ms ease-out both;
+  animation-delay: calc(var(--name-index, 0) * 90ms);
+}
+
+.team-member {
+  animation: fadeIn 900ms ease-out both;
+}
+
+.team-name {
+  position: relative;
+  /* The letter spacing also adds space after the last letter; take it off. */
+  padding: 0.5rem calc(0.7rem - var(--type-label-tracking)) 0.5rem 0.7rem;
+}
+
+/* A grey dot between two names; the selected name has a brown one on each side. */
+.team-name::before,
+.team-name::after {
+  position: absolute;
+  top: 50%;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: rgba(201, 201, 201, 0.5);
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.team-name::before { left: 0; }
+.team-name::after { left: 100%; }
+
+.team-name:not([aria-selected='true'])::before,
+.team-name[data-row-end]:not([aria-selected='true'])::after,
+.team-name:not([aria-selected='true']):has(+ [aria-selected='true'])::after {
+  display: none;
+}
+
+.team-name[aria-selected='true']::before,
+.team-name[aria-selected='true']::after {
+  background: var(--color-ikun-brown-light);
 }
 
 .team-member {
   display: flex;
-  align-items: flex-start;
-  gap: 1.75rem;
+  align-items: center;
+  gap: 3rem;
+  max-width: 52rem;
+  margin-inline: auto;
 }
 
 .team-member-photo {
   position: relative;
   flex: none;
-  width: 8rem;
+  width: 14rem;
   aspect-ratio: 4 / 5;
   margin: 0;
   overflow: hidden;
@@ -804,13 +844,25 @@
 }
 
 @media (max-width: 767px) {
-  .team-spread-list {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
+  .team-names {
+    margin-block: -1.25rem 1.75rem;
+  }
+
+  .team-member {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .team-member > div {
+    width: 100%;
+  }
+
+  .team-member :is(h4, .type-meta) {
+    text-align: center;
   }
 
   .team-member-photo {
-    width: 6rem;
+    width: 9rem;
   }
 }
 
@@ -836,7 +888,19 @@
   }
 }
 
-/* Phones: one column, portrait centred above the text, no wrap shapes. */
+/* Columns are split into parts for the phone preview; keep the normal
+   paragraph space across the splits. */
+.spread-part + .spread-part {
+  margin-top: 1.1rem;
+}
+
+.moon-measure {
+  display: none;
+}
+
+/* Phones: one column. The portrait is centred above the text and sinks into its
+   first lines like a moon into the sea. MoonParagraph.tsx splits those lines
+   and sets the portrait's size and depth. */
 @media (max-width: 767px) {
   .about-spread-header {
     grid-template-columns: minmax(0, 1fr);
@@ -845,42 +909,86 @@
   }
 
   .artist-spread {
+    --spread-figure-w: var(--moon-size, 42vw);
+    --spread-figure-h: var(--spread-figure-w);
+    --spread-figure-top: 0px;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
-  }
-
-  .artist-spread-figure {
-    position: relative;
-    top: auto;
-    left: auto;
-    grid-row: 1;
-    justify-self: center;
-    width: min(68vw, 15rem);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    transform: none;
-  }
-
-  .artist-spread::before {
-    top: 0;
-    width: calc(var(--spread-figure-w) + 1.5rem);
-    height: calc(var(--spread-figure-h) + 1.5rem);
-  }
-
-  .artist-spread::after {
-    top: 0;
-    width: calc(var(--spread-figure-w) + 3.5rem);
-    height: calc(var(--spread-figure-h) + 3.5rem);
-    transform: translate(-50%, -1.25rem);
+    row-gap: 1.1rem; /* matches the space between paragraphs */
   }
 
   .artist-spread-wrap {
     display: none;
   }
 
-  /* A single narrow column justifies into wide word gaps; set it ragged. */
+  .artist-spread-figure + .artist-spread-column-left {
+    padding-top: calc(var(--spread-figure-w) - var(--moon-sink, -1rem));
+  }
+
+  .moon-measure {
+    position: relative;
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .moon-line {
+    width: max-content;
+    white-space: nowrap;
+  }
+
+  /* Dots and glow, centred on the portrait. */
+  .artist-spread::before,
+  .artist-spread::after {
+    top: calc(var(--spread-figure-h) / 2);
+    transform: translate(-50%, -50%);
+  }
+
+  .artist-spread::after {
+    width: calc(var(--spread-figure-w) + 15rem);
+    height: calc(var(--spread-figure-h) + 11rem);
+  }
+
+  .spread-extra:not(.is-expanded) {
+    display: none;
+  }
+
+  /* Two lines of the second paragraph, then a third that loses its colour and
+     blurs away. */
+  .spread-teaser:not(.is-expanded) {
+    --teaser-fade: linear-gradient(to bottom, #000 1.7lh, rgba(0, 0, 0, 0.5) 2.25lh, rgba(0, 0, 0, 0.14) 2.65lh, transparent 2.95lh);
+    position: relative;
+    max-height: 3lh;
+    overflow: hidden;
+    -webkit-mask-image: var(--teaser-fade);
+    mask-image: var(--teaser-fade);
+  }
+
+  .spread-teaser:not(.is-expanded)::after {
+    position: absolute;
+    top: 2lh;
+    right: 0;
+    left: 0;
+    height: 1lh;
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .read-more.is-closed {
+    margin-top: -0.85rem; /* directly below the fading line */
+  }
+
+  .spread-extra.is-expanded {
+    animation: fadeIn 500ms ease;
+  }
+
   .artist-spread-text {
     text-align: left;
+    hyphens: manual;
   }
 }
 
@@ -1102,6 +1210,12 @@
   opacity: 0.7;
 }
 
+/* Quotes on black sections: black text would disappear */
+.prose-ikun.prose-on-dark blockquote {
+  color: inherit;
+  opacity: 1;
+}
+
 .prose-ikun a {
   color: var(--color-ikun-brown);
   text-decoration: underline;
@@ -1112,6 +1226,31 @@
 
 .prose-ikun a:hover {
   text-decoration-color: var(--color-ikun-brown);
+}
+
+/* Links on black sections */
+.prose-ikun.prose-on-dark a {
+  color: var(--color-ikun-brown-light);
+  text-decoration-color: currentColor;
+}
+
+.prose-ikun.prose-on-dark a:hover {
+  color: var(--color-ikun-offwhite);
+}
+
+/* Homepage bio links: white at rest, brown on hover, like the navigation */
+.prose-ikun.artist-spread-text a {
+  color: var(--color-ikun-offwhite);
+}
+
+.prose-ikun.artist-spread-text a:hover {
+  color: var(--color-ikun-brown-light);
+}
+
+/* Highlighted (selected) text */
+::selection {
+  background: var(--color-ikun-blue);
+  color: var(--color-ikun-black);
 }
 
 .prose-ikun strong {

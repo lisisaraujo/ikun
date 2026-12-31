@@ -47,7 +47,7 @@ function FittedProjectTitle({ title }: { title: string }) {
   return (
     <h3
       ref={titleRef}
-      className="project-card-title type-feature w-full min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-center text-[#F3F1EB] transition-colors duration-500 group-hover:text-[#A06B43]"
+      className="project-card-title type-feature w-full min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-center text-[#F3F1EB] transition-colors duration-500 group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]"
     >
       {title}
     </h3>
@@ -103,7 +103,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
       onWheel={handleWheel}
     >
       <div className="relative">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 gap-5 md:mx-3 md:grid-cols-2 md:gap-4">
           {visibleProjects.map((project) => {
             const coverUrl = project.coverImage
               ? urlFor(project.coverImage).width(1200).height(1200).fit('crop').auto('format').url()
@@ -113,9 +113,9 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
               <Link
                 key={project._id}
                 href={`/projects/${project.slug.current}`}
-                className="project-card-frame group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70"
+                className="project-card-frame group relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#0B0B0B]">
+                <div className="relative aspect-square w-full overflow-hidden bg-[#000000]">
                   {coverUrl ? (
                     <Image
                       src={coverUrl}
@@ -128,8 +128,8 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
                     <div className="absolute inset-0 bg-[#111827]" />
                   )}
                   <div className="absolute inset-x-0 top-1/2 z-10 flex min-w-0 -translate-y-1/2 justify-center text-center">
-                    <div className="project-card-caption flex w-full min-w-0 flex-col items-center px-5 py-3 text-center backdrop-blur-[2px] md:py-4">
-                      <p className="type-meta mb-1 text-center font-medium text-[#A06B43]/62">
+                    <div className="light-ray photo-shade flex w-full min-w-0 flex-col items-center px-5 py-3 text-center md:py-4">
+                      <p className="type-meta mb-1 text-center font-medium text-[#C9C9C9] transition-colors duration-500 group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]">
                         {project.year}
                       </p>
                       <FittedProjectTitle title={project.title} />
@@ -142,12 +142,12 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
         </div>
 
         {canPage && (
-          <div className="pointer-events-none absolute -inset-x-6 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between sm:-inset-x-7 md:-inset-x-8">
+          <div className="pointer-events-none absolute -inset-x-6 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between sm:-inset-x-7 md:-inset-x-8 lg:-inset-x-10">
           <button
             type="button"
             onClick={() => goToPage(-1)}
             aria-label="Previous projects"
-            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#F3F1EB] focus-visible:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
+            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#F3F1EB] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#A06B43] focus-visible:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
           >
             <Arrow direction="left" className="h-6 w-6 transition-transform duration-300 group-hover:-translate-x-0.5 md:h-7 md:w-7" />
           </button>
@@ -155,7 +155,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
             type="button"
             onClick={() => goToPage(1)}
             aria-label="Next projects"
-            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#A06B43] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#F3F1EB] focus-visible:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
+            className="group pointer-events-auto flex h-12 w-12 items-center justify-center text-[#F3F1EB] transition-[transform,color] duration-300 hover:scale-110 hover:text-[#A06B43] focus-visible:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:h-14 md:w-14"
           >
             <Arrow className="h-6 w-6 transition-transform duration-300 group-hover:translate-x-0.5 md:h-7 md:w-7" />
           </button>

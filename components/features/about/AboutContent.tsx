@@ -47,28 +47,37 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
     }
   }, [activePanel, displayedPanel])
 
+  // Each tab has its own photo. Until one is uploaded for Ikùn, its tab keeps
+  // showing the Mufutau Yusuf photo.
+  const hasOwnCompanyPhoto = Boolean(about.companyPhoto?.asset)
+  const companyPhoto = hasOwnCompanyPhoto ? about.companyPhoto : about.photo
+  const companyPhotoAlt = hasOwnCompanyPhoto ? about.companyPhotoCaption ?? 'Ikùn' : about.photoCaption
+
   const fadeClassName = `transition-[opacity,translate] duration-[400ms] ease-in-out ${isTextVisible ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`
+  // Raised to the middle of the capitals, which sit high in the font's line box.
+  const dot = <span aria-hidden="true" className="h-1.5 w-1.5 -translate-y-[0.14em] rounded-full bg-[#A06B43]" />
   // Center the section tabs across the full About spread.
   const tabs = (
-    <div className="flex w-full flex-wrap items-baseline justify-center gap-x-6 gap-y-2" role="tablist" aria-label="About sections">
+    <div className="relative z-10 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2" role="tablist" aria-label="About sections">
       {TABS.map((tab) => {
         const isActive = tab.id === activePanel
         return (
           <button
             key={tab.id}
+            data-about-tab={tab.id}
             type="button"
             role="tab"
             aria-selected={isActive}
             onClick={() => setActivePanel(tab.id)}
             style={{ fontFamily: 'var(--font-heading)', letterSpacing: 'var(--type-display-tracking)' }}
-              className={`type-heading text-left transition-colors duration-400 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70 ${
+              className={`type-heading text-left transition-colors duration-400 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70 ${
               isActive ? 'text-[#A06B43]' : 'text-[#F3F1EB] hover:text-[#A06B43]'
             }`}
           >
-            <span className="inline-flex items-center gap-2">
-              {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />}
-              <span>{tab.label}</span>
-              {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />}
+            <span className="flex items-center gap-2">
+              {isActive && dot}
+              <span data-about-label>{tab.label}</span>
+              {isActive && dot}
             </span>
           </button>
         )
@@ -99,7 +108,7 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
                     key={`${child._key ?? childIndex}-${partIndex}-artist`}
                     type="button"
                     onClick={() => setActivePanel('artist')}
-                    className="font-medium text-[#A06B43] underline decoration-[#A06B43]/50 underline-offset-4 transition-colors hover:text-[#37C6F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60"
+                    className="font-medium text-[#F3F1EB] underline decoration-current/50 underline-offset-4 transition-colors hover:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60"
                   >
                     {artistName}
                   </button>,
@@ -131,8 +140,9 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
         ) : (
           <AboutSpread
             content={displayedPanel === 'company' ? companyText : about.bio}
-            image={about.photo}
-            imageAlt={about.photoCaption ?? (displayedPanel === 'company' ? 'IKUN' : artistName)}
+            image={displayedPanel === 'company' ? companyPhoto : about.photo}
+            imageAlt={(displayedPanel === 'company' ? companyPhotoAlt : about.photoCaption) ?? artistName}
+            figureClassName={hasOwnCompanyPhoto ? fadeClassName : ''}
             renderText={displayedPanel === 'company' ? renderCompanyText : undefined}
             fadeClassName={fadeClassName}
           />

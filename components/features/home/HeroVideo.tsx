@@ -95,9 +95,16 @@ export default function HeroVideo({ playbackId }: HeroVideoProps) {
           the player itself, so the only way to play/pause is the button below */}
       <div className="absolute inset-0 z-10 pointer-events-auto" />
 
+      {/* Fades the bottom of the footage into the black section below, so the
+          frame edge never reads as a hard line */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[30%] bg-gradient-to-b from-transparent to-[#000000]"
+        aria-hidden="true"
+      />
+
       {/* Black cover — lifted once the video is actually visible */}
       <div
-        className={`absolute inset-0 z-20 bg-[#0B0B0B] transition-opacity duration-700 ${
+        className={`absolute inset-0 z-20 bg-[#000000] transition-opacity duration-700 ${
           revealed ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       />
@@ -107,7 +114,7 @@ export default function HeroVideo({ playbackId }: HeroVideoProps) {
         <button
           onClick={togglePlay}
           aria-label={playing ? 'Pause video' : 'Play video'}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-black/40 text-[#A06B43] hover:bg-black/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70"
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-black/40 text-[#F3F1EB] hover:bg-black/60 hover:text-[#A06B43] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70"
         >
           {playing ? (
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">

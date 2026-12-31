@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getGlobalSettings } from '@/lib/sanity/queries'
+import { getContactSection, getPrivacyPage } from '@/lib/sanity/queries'
 import { SITE_EMAIL } from '@/constants/site'
 import PortableText from '@/components/ui/PortableText'
 import PageHeader from '@/components/ui/PageHeader'
@@ -70,17 +70,17 @@ function DefaultPolicy({ email }: { email: string }) {
 }
 
 export default async function PrivacyPage() {
-  const settings = await getGlobalSettings()
-  const email    = settings?.email ?? SITE_EMAIL
+  const [privacy, contact] = await Promise.all([getPrivacyPage(), getContactSection()])
+  const email = contact?.email ?? SITE_EMAIL
 
   return (
     <>
       <PageHeader title="Privacy Policy" />
       <Section className="bg-[#F3F1EB]">
         <Container>
-          {settings?.privacyPolicy && settings.privacyPolicy.length > 0 ? (
+          {privacy?.policy && privacy.policy.length > 0 ? (
             <div className="max-w-2xl">
-              <PortableText value={settings.privacyPolicy} />
+              <PortableText value={privacy.policy} />
             </div>
           ) : (
             <DefaultPolicy email={email} />

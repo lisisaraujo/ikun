@@ -36,7 +36,7 @@ export interface ProjectCredit {
 
 export interface ProjectPerformanceDate {
   _key: string
-  label: string
+  label?: string
   venue?: string
   city?: string
   country?: string
@@ -68,20 +68,14 @@ export interface SanityProject {
 }
 
 // Calendar Event
-export type EventType = 'show' | 'workshop' | 'talk' | 'other'
-
 export interface CalendarEvent {
   _id: string
   _createdAt: string
   title: string
-  eventType: EventType
   date: string
   venue: string
   city: string
   country: string
-  image?: SanityImage
-  ticketLink?: string
-  description?: string
 }
 
 // Ìrònú Post
@@ -108,6 +102,9 @@ export interface TeamMember {
 // About Page (singleton)
 export interface AboutPage {
   _id: string
+  companyText?: PortableTextBlock[]
+  companyPhoto?: SanityImage
+  companyPhotoCaption?: string
   bio: PortableTextBlock[]
   photo?: SanityImage
   photoCaption?: string
@@ -118,18 +115,13 @@ export interface AboutPage {
 export interface HomePage {
   _id: string
   heroMuxPlaybackId: string
-  introHeading?: string
-  introText: PortableTextBlock[]
 }
-
 
 export interface Partner {
   _key: string
   name: string
-  category: 'funder' | 'partner'
   logo?: SanityImage
   url?: string
-  showInFooter?: boolean
 }
 
 export interface PressItem {
@@ -137,23 +129,26 @@ export interface PressItem {
   publication: string
   headline: string
   url?: string
-  date?: string
 }
 
-export interface OtherInfos {
-  _id: string
-  pressItems?: PressItem[]
-  partners?: Partner[]
-  governance?: PortableTextBlock[]
-  miscContent?: PortableTextBlock[]
-}
-
-export interface GlobalSettings {
+// Contact section (singleton)
+export interface ContactSection {
   _id: string
   email?: string
   instagramUrl?: string
   youtubeUrl?: string
   vimeoUrl?: string
-  privacyPolicy?: import('@portabletext/types').PortableTextBlock[]
+  pressItems?: PressItem[]
 }
 
+// Footer (singleton)
+export interface FooterSection {
+  _id: string
+  partners?: Partner[]
+}
+
+// Privacy policy page (singleton)
+export interface PrivacyPage {
+  _id: string
+  policy?: PortableTextBlock[]
+}

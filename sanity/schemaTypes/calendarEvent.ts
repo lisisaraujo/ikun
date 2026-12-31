@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { retired } from '../lib/retired'
 
 export default defineType({
   name: 'calendarEvent',
@@ -9,21 +10,6 @@ export default defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
-      name: 'eventType',
-      title: 'Event Type',
-      type: 'string',
-      options: {
-        list: [
-          { title: 'Show', value: 'show' },
-          { title: 'Workshop', value: 'workshop' },
-          { title: 'Talk', value: 'talk' },
-          { title: 'Other', value: 'other' },
-        ],
-        layout: 'radio',
-      },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -50,30 +36,16 @@ export default defineType({
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: 'image',
-      title: 'Photo',
-      description: 'Optional — shown as a small thumbnail next to the event on the calendar preview and listing.',
-      type: 'image',
-      options: { hotspot: true },
-    }),
-    defineField({
-      name: 'ticketLink',
-      title: 'Ticket Link',
-      type: 'url',
-    }),
-    defineField({
-      name: 'description',
-      title: 'Description',
-      type: 'text',
-      rows: 4,
-    }),
+    defineField({ name: 'eventType', title: 'Event type', type: 'string', ...retired('Not shown on the website.') }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', ...retired('Not shown on the website.') }),
+    defineField({ name: 'ticketLink', title: 'Ticket link', type: 'url', ...retired('Not shown on the website.') }),
+    defineField({ name: 'description', title: 'Description', type: 'text', ...retired('Not shown on the website.') }),
   ],
   preview: {
-    select: { title: 'title', date: 'date', eventType: 'eventType' },
-    prepare({ title, date, eventType }) {
-      const d = date ? new Date(date).toLocaleDateString('en-IE') : ''
-      return { title, subtitle: `${eventType} — ${d}` }
+    select: { title: 'title', date: 'date', venue: 'venue', city: 'city' },
+    prepare({ title, date, venue, city }) {
+      const day = date ? new Date(date).toLocaleDateString('en-IE') : ''
+      return { title, subtitle: [day, venue, city].filter(Boolean).join(' · ') }
     },
   },
   orderings: [

@@ -5,7 +5,7 @@ export default function HeroSection({ children }: { children: ReactNode }) {
   return (
     <section
       id="hero"
-      className="relative z-30 h-[100svh] w-full bg-[#0B0B0B]"
+      className="relative z-30 h-[100svh] w-full bg-[#000000]"
     >
       {children}
     </section>

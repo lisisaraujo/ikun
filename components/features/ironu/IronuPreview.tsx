@@ -36,23 +36,23 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
               <Link
                 href={`/ironu/${latestPost.slug.current}`}
                 data-cursor-tone="warm"
-                className="spotlight-hover editorial-frame group block w-full bg-[#0B0B0B]/10 shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] transition-transform duration-500 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/70"
+                className="editorial-frame group relative block w-full bg-[#1C2433] shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] transition-transform duration-500 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70"
                 aria-label={`Read latest Ìrònú post: ${latestPost.title}`}
               >
                 <div className="grid min-h-[22rem] md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
                   <div className="flex flex-col justify-end p-6 md:p-8 lg:p-10">
-                    <p className="type-meta mb-4 text-[#A06B43]/62">
+                    <p className="type-meta mb-4 text-[#C9C9C9] transition-colors duration-500 group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]">
                       Latest post&nbsp;&nbsp; / &nbsp;&nbsp;{formatDate(latestPost.date)}
                     </p>
-                    <h3 className="type-title text-[#F3F1EB] transition-colors duration-500 group-hover:text-[#A06B43]">
+                    <h3 className="type-title text-[#F3F1EB] transition-colors duration-500 group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]">
                       {latestPost.title}
                     </h3>
-                    <p className="type-label mt-5 inline-flex items-center gap-3 text-[#A06B43]/86 transition-colors duration-300 group-hover:text-[#F3F1EB]">
+                    <p className="type-label mt-5 inline-flex items-center gap-3 text-[#F3F1EB]">
                       Read
                     </p>
                   </div>
 
-                  <div className="relative min-h-[18rem] bg-[#0B0B0B] md:min-h-full">
+                  <div className="relative min-h-[18rem] bg-[#1C2433] md:min-h-full">
                     {coverUrl ? (
                       <Image
                         src={coverUrl}
@@ -68,7 +68,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
                         </span>
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,11,0.58)_0%,transparent_58%)]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(28,36,51,0.7)_0%,transparent_58%)]" />
                   </div>
                 </div>
               </Link>
@@ -76,7 +76,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
                 <Link
                   href="/ironu"
                   data-cursor-tone="warm"
-                  className="type-label group inline-flex items-center gap-2 text-[#A06B43] transition-colors duration-300 hover:text-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60"
+                  className="type-label group inline-flex items-center gap-2 text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60"
                 >
                   See all posts
                   <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -84,7 +84,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
               </div>
             </>
           ) : (
-            <p className="editorial-frame bg-[#0B0B0B]/12 px-6 py-10 text-sm uppercase tracking-widest text-[#8B5F3C]/45">
+            <p className="editorial-frame bg-[#1C2433] px-6 py-10 text-sm uppercase tracking-widest text-[#C9C9C9]/76">
               No posts yet.
             </p>
           )}

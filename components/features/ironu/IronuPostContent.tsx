@@ -25,7 +25,7 @@ export default function IronuPostContent({ post }: IronuPostContentProps) {
     <article>
       {/* Cover image — full width, constrained height */}
       {imageSrc && (
-        <div className="relative w-full aspect-[2/1] max-h-[60vh] overflow-hidden bg-[#1C2433] mb-14">
+        <div className="relative w-full aspect-[2/1] max-h-[60vh] overflow-hidden bg-[#000000] mb-14">
           <Image
             src={imageSrc}
             alt={post.title}

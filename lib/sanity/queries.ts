@@ -5,8 +5,9 @@ import type {
   IronuPost,
   AboutPage,
   HomePage,
-  OtherInfos,
-  GlobalSettings,
+  ContactSection,
+  FooterSection,
+  PrivacyPage,
 } from '@/types/sanity'
 
 // ── Projects ──────────────────────────────────────────────────────────────────
@@ -37,7 +38,10 @@ export async function getProjectBySlug(slug: string): Promise<SanityProject | nu
       coverImage, description, featuredNote,
       credits[] { _key, role, name },
       commissionedBy,
-      performanceDates[] { _key, label, venue, city, country, startDate, endDate },
+      performanceDates[] {
+        _key, label, venue, city, country, endDate,
+        "startDate": coalesce(startDate, date)
+      },
       images[] { _key, asset, hotspot, crop, alt, caption, credit },
       videoUrl
     }`,
@@ -50,8 +54,7 @@ export async function getProjectBySlug(slug: string): Promise<SanityProject | nu
 export async function getAllEvents(): Promise<CalendarEvent[]> {
   return sanityClient.fetch(
     `*[_type == "calendarEvent"] | order(date desc) {
-      _id, _createdAt, title, eventType, date,
-      venue, city, country, image, ticketLink, description
+      _id, _createdAt, title, date, venue, city, country
     }`
   )
 }
@@ -80,7 +83,8 @@ export async function getIronuPostBySlug(slug: string): Promise<IronuPost | null
 export async function getAboutPage(): Promise<AboutPage | null> {
   return sanityClient.fetch(
     `*[_type == "aboutPage" && _id == "aboutPage"][0] {
-      _id, bio, photo, photoCaption,
+      _id, bio, photo, photoCaption, companyPhoto, companyPhotoCaption,
+      "companyText": coalesce(companyText, *[_id == "homePage"][0].introText),
       team[] { _key, name, role, bio, photo, photoCredit }
     }`
   )
@@ -89,27 +93,31 @@ export async function getAboutPage(): Promise<AboutPage | null> {
 export async function getHomePage(): Promise<HomePage | null> {
   return sanityClient.fetch(
     `*[_type == "homePage" && _id == "homePage"][0] {
-      _id, heroMuxPlaybackId, introHeading, introText
+      _id, heroMuxPlaybackId
     }`
   )
 }
 
-export async function getOtherInfos(): Promise<OtherInfos | null> {
+export async function getContactSection(): Promise<ContactSection | null> {
   return sanityClient.fetch(
-    `*[_type == "otherInfos" && _id == "otherInfos"][0] {
+    `*[_type == "contactSection" && _id == "contactSection"][0] {
+      _id, email, instagramUrl, youtubeUrl, vimeoUrl,
+      pressItems[] { _key, publication, headline, url }
+    }`
+  )
+}
+
+export async function getFooterSection(): Promise<FooterSection | null> {
+  return sanityClient.fetch(
+    `*[_type == "footerSection" && _id == "footerSection"][0] {
       _id,
-      pressItems[] { _key, publication, headline, url, date },
-      partners[] { _key, name, category, showInFooter, logo, url },
-      governance,
-      miscContent
+      partners[] { _key, name, logo, url }
     }`
   )
 }
 
-export async function getGlobalSettings(): Promise<GlobalSettings | null> {
+export async function getPrivacyPage(): Promise<PrivacyPage | null> {
   return sanityClient.fetch(
-    `*[_type == "globalSettings"][0] {
-      _id, email, instagramUrl, youtubeUrl, vimeoUrl, privacyPolicy
-    }`
+    `*[_type == "privacyPage" && _id == "privacyPage"][0] { _id, policy }`
   )
 }

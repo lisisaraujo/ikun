@@ -8,7 +8,7 @@ export const SPIRAL_RINGS = [
   { r: 64, dasharray: '5 10 3 8' },
 ]
 
-export default function SpiralRings({ className = '', style }: { className?: string; style?: React.CSSProperties }) {
+export default function SpiralRings({ className = '', style, color = '#8B5F3C', opacity = 0.65 }: { className?: string; style?: React.CSSProperties; color?: string; opacity?: number }) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true" className={className} style={style}>
       {SPIRAL_RINGS.map(({ r, dasharray }) => (
@@ -18,8 +18,8 @@ export default function SpiralRings({ className = '', style }: { className?: str
           cy={100}
           r={r}
           fill="none"
-          stroke=" #8B5F3C"
-          strokeOpacity={0.65}
+          stroke={color}
+          strokeOpacity={opacity}
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeDasharray={dasharray}
@@ -32,8 +32,8 @@ export default function SpiralRings({ className = '', style }: { className?: str
         width={10}
         height={10}
         transform="rotate(45 100 100)"
-        fill="#8B5F3C"
-        fillOpacity={0.65}
+        fill={color}
+        fillOpacity={opacity}
       />
     </svg>
   )

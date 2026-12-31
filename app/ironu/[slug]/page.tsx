@@ -43,7 +43,7 @@ export default async function IronuPostPage({ params }: Props) {
         <div className="mx-auto max-w-6xl px-6 md:px-10 lg:px-16">
           <Link
             href="/#ironu"
-            className="type-meta pointer-events-auto inline-flex items-center gap-2 text-[#37C6F4] [@media(hover:hover)]:opacity-60 transition-opacity duration-200 hover:opacity-100"
+            className="type-meta pointer-events-auto inline-flex items-center gap-2 text-[#1C2433] [@media(hover:hover)]:opacity-60 transition-opacity duration-200 hover:opacity-100"
           >
             <Arrow direction="left" className="h-3.5 w-3.5" />
             Back
@@ -64,12 +64,12 @@ export default async function IronuPostPage({ params }: Props) {
               {prevPost && (
                 <Link
                   href={`/ironu/${prevPost.slug.current}`}
-                  className="group block border-t border-[#1C2433]/25 px-1 py-5 transition-colors duration-300 hover:border-[#37C6F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60"
+                  className="group block border-t border-[#1C2433]/25 px-1 py-5 transition-colors duration-300 hover:border-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3F1EB]/60"
                 >
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#A06B43]/70 transition-colors duration-200 group-hover:text-[#37C6F4] md:text-sm">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#1C2433] transition-colors duration-200 group-hover:text-[#F3F1EB] md:text-sm">
                     Older
                   </p>
-                  <p className="type-heading text-[#1C2433] transition-colors duration-200 line-clamp-2 group-hover:text-[#37C6F4]">
+                  <p className="type-heading text-[#1C2433] transition-colors duration-200 line-clamp-2 group-hover:text-[#F3F1EB]">
                     {prevPost.title}
                   </p>
                 </Link>
@@ -79,12 +79,12 @@ export default async function IronuPostPage({ params }: Props) {
               {nextPost && (
                 <Link
                   href={`/ironu/${nextPost.slug.current}`}
-                  className="group block border-t border-[#1C2433]/25 px-1 py-5 transition-colors duration-300 hover:border-[#37C6F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60"
+                  className="group block border-t border-[#1C2433]/25 px-1 py-5 transition-colors duration-300 hover:border-[#F3F1EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3F1EB]/60"
                 >
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#A06B43]/70 transition-colors duration-200 group-hover:text-[#37C6F4] md:text-sm">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#1C2433] transition-colors duration-200 group-hover:text-[#F3F1EB] md:text-sm">
                     Newer
                   </p>
-                  <p className="type-heading text-[#1C2433] transition-colors duration-200 line-clamp-2 group-hover:text-[#37C6F4]">
+                  <p className="type-heading text-[#1C2433] transition-colors duration-200 line-clamp-2 group-hover:text-[#F3F1EB]">
                     {nextPost.title}
                   </p>
                 </Link>

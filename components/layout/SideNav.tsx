@@ -45,6 +45,12 @@ export default function SideNav({ projectItems }: SideNavProps) {
   const router = useRouter()
   const isHome = pathname === '/'
   const isProjectRoute = pathname.startsWith('/projects/')
+  // The menu is fixed, so its colors must work on the page and on the black
+  // footer. Brown disappears on the brown pages; off-white on the light one.
+  const isBrownPage = pathname.startsWith('/calendar') || pathname.startsWith('/ironu')
+  const menuTextColor = pathname === '/privacy' ? 'text-[#A06B43]' : 'text-[#F3F1EB]'
+  const menuAccentColor = isBrownPage ? 'text-[#F3F1EB]' : 'text-[#A06B43]'
+  const menuDotColor = isBrownPage ? 'bg-[#F3F1EB]' : 'bg-[#A06B43]'
   const isProjectMenu = isProjectRoute && projectItems !== undefined
   const activeProject = projectItems?.find((project) => `/projects/${project.slug}` === pathname)
   const [expandedProjectYear, setExpandedProjectYear] = useState<number | null>(activeProject?.year ?? null)
@@ -309,13 +315,13 @@ export default function SideNav({ projectItems }: SideNavProps) {
             >
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${isCurrent ? 'bg-[#A06B43] opacity-100' : 'bg-[#A06B43] opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
+                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${menuDotColor} ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
                   }`}
               />
               <span
                 className={`side-nav-label transition-[color,font-size,font-weight] duration-300 ${isCurrent
-                  ? 'font-bold text-[#A06B43]'
-                  : 'font-semibold text-[#F3F1EB] group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]'
+                  ? `font-bold ${menuAccentColor}`
+                  : `font-semibold ${menuTextColor} ${isBrownPage ? '' : 'group-hover:text-[#A06B43] group-focus-visible:text-[#A06B43]'}`
                   }`}
               >
                 {isProjectMenu && !expanded && isCurrent && activeProject
@@ -324,7 +330,7 @@ export default function SideNav({ projectItems }: SideNavProps) {
               </span>
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${isCurrent ? 'bg-[#A06B43] opacity-100' : 'bg-[#A06B43] opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
+                className={`h-1.5 w-1.5 rounded-full transition-opacity duration-300 ${menuDotColor} ${isCurrent ? 'opacity-100' : 'opacity-0 group-hover:opacity-70 group-focus-visible:opacity-70'
                   }`}
               />
             </button>
@@ -338,24 +344,24 @@ export default function SideNav({ projectItems }: SideNavProps) {
         aria-expanded={open}
         aria-controls="mobile-side-nav-menu"
         aria-label={open ? 'Close navigation menu' : isProjectMenu ? 'Open project menu' : 'Open section menu'}
-        className="chrome-menu-line z-sidenav-toggle group fixed right-5 flex -translate-y-1/2 max-w-[calc(100vw-2.5rem)] items-center justify-center gap-2 bg-transparent px-2 py-2 text-[#A06B43] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#37C6F4]/60 md:hidden"
+        className="chrome-menu-line z-sidenav-toggle group fixed right-5 flex -translate-y-1/2 max-w-[calc(100vw-2.5rem)] items-center justify-center gap-2 bg-transparent px-2 py-2 text-[#A06B43] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:hidden"
       >
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />
-        <span className="type-label text-[#A06B43] transition-colors duration-300">
+        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
+        <span className={`type-label ${menuAccentColor} transition-colors duration-300`}>
           {open
             ? 'Menu'
             : isProjectMenu && activeProject
               ? activeProject.year
               : menuItems[activeMenuIndex]?.label}
         </span>
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#A06B43]" />
+        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
       </button>
 
       <div
         id="mobile-side-nav-menu"
         role="menu"
         aria-hidden={!open}
-        className={`z-sidenav-overlay md:hidden fixed inset-0 flex flex-col items-center justify-center gap-2 bg-[#0B0B0B]/97 backdrop-blur-lg transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`z-sidenav-overlay md:hidden fixed inset-0 flex flex-col items-center justify-center gap-2 bg-[#000000]/97 backdrop-blur-lg transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
       >
         {(isProjectMenu

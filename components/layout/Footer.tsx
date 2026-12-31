@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { getGlobalSettings, getOtherInfos } from '@/lib/sanity/queries'
+import { getFooterSection } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/image'
 import { SITE_NAME } from '@/constants/site'
 import Container from './Container'
@@ -9,21 +9,17 @@ import SectionBackdrop from './SectionBackdrop'
 // ── Footer ───────────────────────────────────────────────────────────────────
 
 export default async function Footer() {
-  const [, otherInfos] = await Promise.all([
-    getGlobalSettings(),
-    getOtherInfos(),
-  ])
-
-  const footerLogos   = otherInfos?.partners?.filter((p) => p.showInFooter) ?? []
+  const footer        = await getFooterSection()
+  const footerLogos   = footer?.partners ?? []
   const year          = new Date().getFullYear()
 
   return (
     // `min-h-screen` + `relative overflow-hidden` mirrors the home page's
     // own sticky sections (see app/page.tsx) so this reads as one more beat
     // of that same composition rather than a bolted-on strip: same backdrop
-    // recipe (SectionBackdrop, same navy/blue as `contact`), same scale.
+    // recipe (SectionBackdrop, same black as `contact`), same scale.
     <footer id="footer" className="site-footer relative isolate flex min-h-screen flex-col overflow-hidden text-[#F3F1EB]">
-      <SectionBackdrop color="#1C2433" />
+      <SectionBackdrop color="#000000" />
 
    
       {/* ── Middle: collaborator / funder logos — given real room to

@@ -60,7 +60,7 @@ export default function ProjectGalleryHero({
   return (
     <>
       {/* Hero */}
-      <div className="relative h-[60vh] md:h-[75vh] bg-[#1C2433] overflow-hidden">
+      <div className="relative h-[60vh] md:h-[75vh] bg-[#000000] overflow-hidden">
         {coverSrc ? (
           <Image
             src={coverSrc}
@@ -71,7 +71,7 @@ export default function ProjectGalleryHero({
             sizes="100vw"
           />
         ) : (
-          <div className="absolute inset-0 bg-[#1C2433]" />
+          <div className="absolute inset-0 bg-[#000000]" />
         )}
         {/* Subtle top vignette so the back link is always readable */}
         <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/40 to-transparent" />
@@ -110,7 +110,7 @@ export default function ProjectGalleryHero({
         >
           {/* Top bar */}
           <div className="flex items-center justify-between px-6 py-4 flex-shrink-0">
-            <span className="text-[#F3F1EB]/40 text-xs uppercase tracking-widest tabular-nums">
+            <span className="text-[#F3F1EB]/60 text-xs uppercase tracking-widest tabular-nums">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
             <button
@@ -179,7 +179,7 @@ export default function ProjectGalleryHero({
                       aria-label={`Photo ${i + 1}`}
                       className={`relative flex-shrink-0 w-14 h-9 overflow-hidden transition-all duration-200 ${
                         i === index
-                          ? 'opacity-100 ring-1 ring-[#37C6F4]'
+                          ? 'opacity-100 ring-1 ring-[#A06B43]'
                           : 'opacity-30 hover:opacity-60'
                       }`}
                     >

@@ -32,7 +32,7 @@ export default function YoutubeEmbed({ url, title }: YoutubeEmbedProps) {
     <button
       onClick={() => setPlaying(true)}
       aria-label={`Play ${title}`}
-      className="group relative block w-full aspect-video overflow-hidden bg-[#0B0B0B]"
+      className="group relative block w-full aspect-video overflow-hidden bg-[#000000]"
     >
       {/* Thumbnail */}
       <Image

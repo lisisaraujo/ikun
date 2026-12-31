@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getHomePage, getAboutPage, getAllProjects, getAllIronuPosts, getAllEvents, getGlobalSettings, getOtherInfos } from '@/lib/sanity/queries'
+import { getHomePage, getAboutPage, getAllProjects, getAllIronuPosts, getAllEvents, getContactSection } from '@/lib/sanity/queries'
 import DigestiveSpiral from '@/components/features/home/DigestiveSpiral'
 import HeroStack from '@/components/features/home/HeroStack'
 import AboutContent from '@/components/features/about/AboutContent'
@@ -17,14 +17,13 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [homeData, about, projects, ironuPosts, events, settings, otherInfos] = await Promise.all([
+  const [homeData, about, projects, ironuPosts, events, contact] = await Promise.all([
     getHomePage(),
     getAboutPage(),
     getAllProjects(),
     getAllIronuPosts(),
     getAllEvents(),
-    getGlobalSettings(),
-    getOtherInfos(),
+    getContactSection(),
   ])
 
   const now = new Date(); now.setHours(0, 0, 0, 0)
@@ -34,23 +33,15 @@ export default async function HomePage() {
   const upcomingEvents = events
     .filter((e) => new Date(e.date) >= now)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-  const email = settings?.email ?? SITE_EMAIL
-  const insta = settings?.instagramUrl
-  const youtube = settings?.youtubeUrl
-  const vimeo = settings?.vimeoUrl
+  const email = contact?.email ?? SITE_EMAIL
+  const insta = contact?.instagramUrl
+  const youtube = contact?.youtubeUrl
+  const vimeo = contact?.vimeoUrl
 
   return (
     <div className="block">
 
-      <div className="relative isolate bg-[#1C2433]">
-        <div className="pointer-events-none absolute left-1/2 top-[92svh] z-0 h-[1500px] w-[1500px] -translate-x-1/2 opacity-[0.06] md:left-[56%] md:top-[86svh] md:h-[1700px] md:w-[1700px]" aria-hidden="true">
-          <div className="h-full w-full animate-spin-slower">
-            <DigestiveSpiral className="h-full w-full" variant="simple" />
-            {/* <DigestiveSpiral className="h-full w-full" variant="segmented" /> */}
-            {/* <DigestiveSpiral className="h-full w-full" variant="original" /> */}
-          </div>
-        </div>
-
+      <div className="relative isolate bg-[#000000]">
         {/* ── HERO + INTRO TEXT ────────────────────────────────── */}
         <HeroStack playbackId={homeData?.heroMuxPlaybackId ?? null} />
 
@@ -66,7 +57,7 @@ export default async function HomePage() {
             {about ? (
               <AboutContent
                 about={about}
-                companyText={homeData?.introText ?? []}
+                companyText={about.companyText ?? []}
               />
             ) : (
               <p className="type-label px-4 text-[#A06B43]/70 sm:px-6 md:px-8 lg:px-10 xl:px-12">About content coming soon.</p>
@@ -89,20 +80,25 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* ── CALENDAR ─────────────────────────────────────────── */}
-      <div id="calendar">
-        <CalendarPreview events={upcomingEvents} />
-      </div>
-
-      <div className="relative isolate overflow-visible bg-[#1C2433]">
-        <div
-          className="pointer-events-none absolute right-[-34rem] top-[6rem] z-0 h-[1400px] w-[1400px] opacity-[0.05] md:right-[-42rem] md:top-[2rem] md:h-[1650px] md:w-[1650px]"
-          aria-hidden="true"
-        >
-          <div className="h-full w-full">
+      <div className="relative isolate overflow-visible bg-[#000000]">
+        {/* One large spiral behind Calendar and Ìrònú, set right of centre */}
+        <div className="pointer-events-none absolute left-[72%] top-0 z-0 h-[1500px] w-[1500px] -translate-x-1/2 opacity-60 md:left-[64%] md:h-[1700px] md:w-[1700px]" aria-hidden="true">
+          <div className="navy-glow absolute inset-0" />
+          <div className="relative h-full w-full animate-spin-slower">
             <DigestiveSpiral className="h-full w-full" variant="simple" />
           </div>
         </div>
+
+        {/* ── CALENDAR ─────────────────────────────────────────── */}
+        <div id="calendar">
+          <CalendarPreview events={upcomingEvents} />
+        </div>
+
+        {/* Fades the spiral out before the footer, which would cut it in a line */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-80 bg-gradient-to-b from-transparent to-[#000000]"
+          aria-hidden="true"
+        />
 
         {/* ── ÌRÒNÚ ────────────────────────────────────────────── */}
         <div id="ironu" className="home-flow-section z-section-content relative overflow-visible">
@@ -122,35 +118,35 @@ export default async function HomePage() {
                 </p>
                 <a
                   href={`mailto:${email}`}
-                  className="contact-email type-feature mt-9 block max-w-[44rem] break-words font-medium text-[#A06B43] transition-colors duration-300 hover:text-[#37C6F4]"
+                  className="contact-email type-feature mt-9 block max-w-[44rem] break-words font-medium text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43]"
                 >
                   {email}
                 </a>
                 <div className="mt-8 flex flex-wrap items-center gap-5 sm:gap-7">
                   {insta && (
                     <a href={insta} target="_blank" rel="noopener noreferrer"
-                      className="type-label text-[#A06B43]/62 transition-colors duration-300 hover:text-[#37C6F4]">
+                      className="type-label text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43]">
                       Instagram
                     </a>
                   )}
                   {youtube && (
                     <a href={youtube} target="_blank" rel="noopener noreferrer"
-                      className="type-label text-[#A06B43]/62 transition-colors duration-300 hover:text-[#37C6F4]">
+                      className="type-label text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43]">
                       YouTube
                     </a>
                   )}
                   {vimeo && (
                     <a href={vimeo} target="_blank" rel="noopener noreferrer"
-                      className="type-label text-[#A06B43]/62 transition-colors duration-300 hover:text-[#37C6F4]">
+                      className="type-label text-[#F3F1EB] transition-colors duration-300 hover:text-[#A06B43]">
                       Vimeo
                     </a>
                   )}
                 </div>
-                <PressLinks items={otherInfos?.pressItems} />
+                <PressLinks items={contact?.pressItems} />
               </div>
 
-              <div className="editorial-frame bg-[#0B0B0B]/10 p-6 shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] md:p-8 lg:p-10">
-                <p className="type-meta mb-7 text-[#A06B43]/62">Send a message</p>
+              <div className="editorial-frame bg-[#1C2433] p-6 shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] md:p-8 lg:p-10">
+                <p className="type-meta mb-7 text-[#C9C9C9]/76">Send a message</p>
                 <ContactForm />
               </div>
             </div>

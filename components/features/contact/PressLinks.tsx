@@ -14,7 +14,7 @@ export default function PressLinks({ items = [] }: PressLinksProps) {
         {items.slice(0, 3).map((item) => {
           const content = (
             <>
-              <span className="type-small text-[#F3F1EB]/82">{item.headline}</span>
+              <span className="type-small text-[#F3F1EB]/82 transition-colors duration-200 group-hover:text-[#A06B43]">{item.headline}</span>
               <span className="type-meta shrink-0 text-[#A06B43]/70">{item.publication}</span>
             </>
           )
@@ -25,7 +25,7 @@ export default function PressLinks({ items = [] }: PressLinksProps) {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-baseline justify-between gap-4 transition-colors duration-200 hover:text-[#37C6F4]"
+              className="group flex items-baseline justify-between gap-4"
             >
               {content}
             </a>

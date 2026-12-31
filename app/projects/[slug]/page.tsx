@@ -53,11 +53,11 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound()
 
   return (
-    <div className="detail-page min-h-screen bg-[#1C2433] text-[#F3F1EB]">
+    <div className="detail-page min-h-screen bg-[#000000] text-[#F3F1EB]">
       <div className="chrome-menu-line z-navbar fixed left-6 -translate-y-1/2 md:left-10 lg:left-16">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A06B43] transition-colors duration-200 hover:text-[#A06B43]"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A06B43] transition-colors duration-200 hover:text-[#F3F1EB]"
         >
           <Arrow direction="left" className="h-3.5 w-3.5" />
           Back
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
                 <PortableText
                   value={project.featuredNote}
-                  className="type-body max-w-2xl text-lg font-normal italic text-[#A06B43] md:text-xl [&_p]:mb-0 [&_p]:leading-relaxed [&_a]:text-[#A06B43] [&_strong]:!font-normal [&_strong]:!text-[#A06B43] [&_blockquote]:!border-l-0 [&_blockquote]:!ml-0 [&_blockquote]:!pl-0"
+                  className="prose-on-dark type-body max-w-2xl text-lg font-normal italic text-[#A06B43] md:text-xl [&_p]:mb-0 [&_p]:leading-relaxed [&_a]:text-[#A06B43] [&_strong]:!font-normal [&_strong]:!text-[#A06B43] [&_blockquote]:!border-l-0 [&_blockquote]:!ml-0 [&_blockquote]:!pl-0"
                 />
               </blockquote>
             )}
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
             <a
               href={`mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Enquiry about ${project.title}`)}`}
-              className="type-label inline-flex items-center text-[#A06B43] transition-colors duration-200 hover:text-[#37C6F4]"
+              className="type-label inline-flex items-center text-[#A06B43] transition-colors duration-200 hover:text-[#F3F1EB]"
             >
               Enquire about this work <Arrow className="ml-2 inline-block h-4 w-4 align-middle" />
             </a>
@@ -136,7 +136,7 @@ export default async function ProjectPage({ params }: Props) {
             {/* Description */}
             <PortableText
               value={project.description}
-              className="type-body text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
+              className="prose-on-dark type-body text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
             />
 
             {/* Video */}
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: Props) {
                 </h2>
                 <PortableText
                   value={project.commissionedBy}
-                  className="type-small text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
+                  className="prose-on-dark type-small text-[#F3F1EB]/80 [&_a]:text-[#A06B43] [&_strong]:text-[#F3F1EB] [&_blockquote]:border-[#A06B43]"
                 />
               </section>
             )}

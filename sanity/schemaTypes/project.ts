@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { retired } from '../lib/retired'
 
 export default defineType({
   name: 'project',
@@ -123,7 +124,6 @@ export default defineType({
               name: 'label',
               title: 'Event / Festival',
               type: 'string',
-              validation: (Rule) => Rule.required(),
               description:
                 'Examples: World Premiere, What Next Dance Festival, Dansens Hus',
             }),
@@ -160,11 +160,19 @@ export default defineType({
               description:
                 'Optional. Use when the performance runs across multiple days.',
             }),
+
+            defineField({
+              name: 'date',
+              title: 'Date (old field)',
+              type: 'date',
+              ...retired('Replaced by Start Date. The website uses it only while Start Date is empty.'),
+            }),
           ],
 
           preview: {
             select: {
-              title: 'label',
+              label: 'label',
+              venue: 'venue',
               city: 'city',
               country: 'country',
               startDate: 'startDate',
@@ -172,7 +180,8 @@ export default defineType({
             },
 
             prepare({
-              title,
+              label,
+              venue,
               city,
               country,
               startDate,
@@ -186,7 +195,7 @@ export default defineType({
                   : startDate
 
               return {
-                title,
+                title: label || venue || 'Performance',
                 subtitle: [location, dates].filter(Boolean).join(' · '),
               }
             },
@@ -223,6 +232,7 @@ export default defineType({
               name: 'credit',
               title: 'Photo Credit',
               type: 'string',
+              description: 'Not on the website yet. You can already fill it in.',
             }),
           ],
         },
@@ -236,6 +246,14 @@ export default defineType({
       description:
         'YouTube, Vimeo or another externally hosted video.',
     }),
+  ],
+
+  orderings: [
+    {
+      title: 'Year (newest first, as on the website)',
+      name: 'yearDesc',
+      by: [{ field: 'year', direction: 'desc' }],
+    },
   ],
 
   preview: {

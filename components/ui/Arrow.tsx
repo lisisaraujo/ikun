@@ -1,5 +1,3 @@
-import { GiBarbedArrow } from 'react-icons/gi'
-
 type ArrowDirection = 'left' | 'right'
 
 interface ArrowProps {
@@ -7,12 +5,18 @@ interface ArrowProps {
   className?: string
 }
 
-/** Shared barbed arrow mark for navigation and directional links. */
+/** Shared thin chevron for navigation and directional links. */
 export default function Arrow({ direction = 'right', className = '' }: ArrowProps) {
   return (
-    <GiBarbedArrow
-      className={`inline-block shrink-0 ${direction === 'left' ? 'rotate-[135deg]' : 'rotate-[-45deg]'} ${className}`}
+    <svg
+      viewBox="0 0 20 20"
+      className={`inline-block shrink-0 fill-none stroke-current ${className}`}
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
-    />
+    >
+      <path d={direction === 'left' ? 'M12.5 4l-6 6 6 6' : 'M7.5 4l6 6-6 6'} vectorEffect="non-scaling-stroke" />
+    </svg>
   )
 }

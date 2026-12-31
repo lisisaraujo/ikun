@@ -1,33 +1,68 @@
 import { defineField, defineType } from 'sanity'
 
-// Singleton document — one "About" page managed via Sanity
+// Singleton — the About section. Its groups follow the section's tabs.
 export default defineType({
   name: 'aboutPage',
-  title: 'About Page',
+  title: 'About',
   type: 'document',
+  groups: [
+    { name: 'company', title: 'Ikùn', default: true },
+    { name: 'artist', title: 'Mufutau Yusuf' },
+    { name: 'team', title: 'Team' },
+  ],
   fields: [
     defineField({
+      name: 'companyText',
+      title: 'Ikùn text',
+      group: 'company',
+      description: 'On phones, the first paragraph wraps the photo and the second starts above “Read more”.',
+      type: 'array',
+      of: [{ type: 'block' }],
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'companyPhoto',
+      title: 'Ikùn photo',
+      group: 'company',
+      description: 'Shown in a circle beside the Ikùn text.',
+      type: 'image',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'companyPhotoCaption',
+      title: 'Ikùn photo description',
+      group: 'company',
+      description: 'Not visible on the page. Read aloud to people using a screen reader.',
+      type: 'string',
+    }),
+    defineField({
       name: 'bio',
-      title: 'Biography',
+      title: 'Mufutau Yusuf biography',
+      group: 'artist',
       type: 'array',
       of: [{ type: 'block' }],
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'photo',
-      title: 'Photo',
+      title: 'Mufutau Yusuf photo',
+      group: 'artist',
+      description: 'Shown in a circle beside the Mufutau Yusuf text.',
       type: 'image',
       options: { hotspot: true },
     }),
     defineField({
       name: 'photoCaption',
-      title: 'Photo Caption',
+      title: 'Mufutau Yusuf photo description',
+      group: 'artist',
+      description: 'Not visible on the page. Read aloud to people using a screen reader.',
       type: 'string',
     }),
     defineField({
       name: 'team',
-      title: 'Team',
-      description: 'Key collaborators shown in the About section\'s Team tab, in this order.',
+      title: 'Team members',
+      group: 'team',
+      description: 'Their names appear in a row, in this order. Drag to reorder. The first one is shown first.',
       type: 'array',
       of: [
         {
@@ -37,7 +72,7 @@ export default defineType({
           fields: [
             defineField({ name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() }),
             defineField({ name: 'role', title: 'Role', type: 'string' }),
-            defineField({ name: 'bio', title: 'Short biography', type: 'text', rows: 4 }),
+            defineField({ name: 'bio', title: 'Biography', type: 'text', rows: 6 }),
             defineField({ name: 'photo', title: 'Photo', type: 'image', options: { hotspot: true } }),
             defineField({ name: 'photoCredit', title: 'Photo credit', type: 'string' }),
           ],
@@ -50,7 +85,7 @@ export default defineType({
   ],
   preview: {
     prepare() {
-      return { title: 'About Page' }
+      return { title: 'About' }
     },
   },
 })
