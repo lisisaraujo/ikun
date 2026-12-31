@@ -48,7 +48,7 @@ export default function CalendarPreview({ events }: CalendarPreviewProps) {
             </p>
           ) : (
             <>
-              <div className="mx-auto mb-4 flex w-full max-w-[52rem] items-center justify-between px-5 md:mb-6 md:px-8">
+              <div className="mx-auto mb-4 flex w-full max-w-[52rem] items-center justify-center gap-8 px-5 md:mb-6 md:px-8">
                 <button
                   type="button"
                   aria-label="Previous month"
