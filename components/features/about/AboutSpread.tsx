@@ -117,7 +117,7 @@ export default function AboutSpread({ content, image, imageAlt, renderText, fade
         className="object-cover"
         sizes="(min-width: 768px) 19rem, 50vw"
       />
-      <ImageCredit image={image} />
+      <ImageCredit image={image} className="image-credit-centered" />
       <span className="artist-spread-halftone" aria-hidden="true" />
     </figure>
   )

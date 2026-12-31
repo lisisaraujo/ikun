@@ -6,6 +6,7 @@ import Container from '@/components/layout/Container'
 import Reveal from '@/components/ui/Reveal'
 import KineticHeading from '@/components/ui/KineticHeading'
 import SpiralRings from '@/components/features/projects/SpiralRings'
+import { getEventSlug, isEventTouring } from '@/lib/calendar'
 
 export const metadata: Metadata = {
   title: 'Calendar',
@@ -16,7 +17,7 @@ function EventRow({
   event,
   delay = 0,
 }: {
-  event: { _id: string; title: string; date: string; city: string; country: string }
+  event: { _id: string; title: string; date: string; city: string; country: string; tourStartDate?: string; tourEndDate?: string }
   delay?: number
 }) {
   const d = new Date(event.date)
@@ -27,16 +28,23 @@ function EventRow({
 
   return (
     <Reveal delay={delay}>
-      <article className="calendar-event-row grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-8 border-b border-[#1C2433]/20 py-8 md:gap-12 md:py-10">
+      <Link href={`/events/${getEventSlug(event)}`} className="calendar-event-row group grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-8 border-b border-[#1C2433]/20 py-8 transition-colors duration-300 hover:text-[#A06B43] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70 md:gap-12 md:py-10">
         <time dateTime={event.date} className="type-title font-light tabular-nums text-[#1C2433]">
           {day}
           <span className="type-meta mt-2 block font-normal text-[#1C2433]/60">{mon}.{yr}</span>
         </time>
         <div className="min-w-0">
-          <h2 className="type-heading text-[#1C2433]">{event.title}</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="type-heading text-[#1C2433]">{event.title}</h2>
+            {isEventTouring(event) && (
+              <span className="type-meta inline-flex rounded-full border border-[#1C2433]/45 px-2 py-1 text-[#1C2433]/75">
+                Touring now
+              </span>
+            )}
+          </div>
           {loc && <p className="type-body mt-2 text-[#1C2433]/68">{loc}</p>}
         </div>
-      </article>
+      </Link>
     </Reveal>
   )
 }

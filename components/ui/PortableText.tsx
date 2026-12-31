@@ -22,7 +22,7 @@ const components = {
           className="rounded-2xl"
           style={{ objectFit: 'cover' }}
         />
-        <ImageCredit image={value} />
+        <ImageCredit image={value} className="image-credit-centered" />
       </figure>
     ),
   },

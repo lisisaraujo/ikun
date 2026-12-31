@@ -74,10 +74,16 @@ export interface CalendarEvent {
   _id: string
   _createdAt: string
   title: string
+  slug?: SanitySlug
   date: string
   venue: string
   city: string
   country: string
+  tourStartDate?: string
+  tourEndDate?: string
+  image?: SanityImage
+  ticketLink?: string
+  description?: string
 }
 
 // Ìrònú Post

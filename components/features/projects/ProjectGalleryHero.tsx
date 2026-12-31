@@ -120,7 +120,7 @@ export default function ProjectGalleryHero({
             <button
               onClick={() => setOpen(false)}
               aria-label="Close gallery"
-              className="text-[#A06B43] hover:text-[#F3F1EB] transition-colors duration-200"
+              className="text-[#F3F1EB] transition-colors duration-200 hover:text-[#A06B43]"
             >
               <svg viewBox="0 0 24 24" className="w-6 h-6 stroke-current fill-none stroke-2" aria-hidden="true">
                 <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
@@ -148,7 +148,7 @@ export default function ProjectGalleryHero({
               <button
                 onClick={prev}
                 aria-label="Previous photo"
-                className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 text-[#A06B43] [@media(hover:hover)]:opacity-70 hover:opacity-100 transition-colors duration-200 hover:text-[#F3F1EB]"
+                className="absolute left-2 top-1/2 -translate-y-1/2 text-[#F3F1EB] transition-colors duration-200 hover:text-[#A06B43] md:left-4"
               >
                 <Arrow direction="left" className="h-8 w-8" />
               </button>
@@ -159,7 +159,7 @@ export default function ProjectGalleryHero({
               <button
                 onClick={next}
                 aria-label="Next photo"
-                className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 text-[#A06B43] [@media(hover:hover)]:opacity-70 hover:opacity-100 transition-colors duration-200 hover:text-[#F3F1EB]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#F3F1EB] transition-colors duration-200 hover:text-[#A06B43] md:right-4"
               >
                 <Arrow direction="right" className="h-8 w-8" />
               </button>

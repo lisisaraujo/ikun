@@ -7,7 +7,6 @@ import CalendarPreview from '@/components/features/calendar/CalendarPreview'
 import ContactForm from '@/components/features/contact/ContactForm'
 import PressLinks from '@/components/features/contact/PressLinks'
 import ProjectsCarousel from '@/components/features/projects/ProjectsCarousel'
-import ProjectsAmbient from '@/components/features/projects/ProjectsAmbient'
 import IronuPreview from '@/components/features/ironu/IronuPreview'
 import { SITE_NAME, SITE_EMAIL } from '@/constants/site'
 
@@ -28,7 +27,7 @@ export default async function HomePage() {
 
   const now = new Date(); now.setHours(0, 0, 0, 0)
   // getAllEvents orders by date desc (furthest future first) — reverse
-  // before slicing so "next 3" really means the 3 soonest, not the 3
+  // before passing them on so the calendar starts with the soonest events, not the
   // farthest out.
   const upcomingEvents = events
     .filter((e) => new Date(e.date) >= now)
@@ -73,8 +72,6 @@ export default async function HomePage() {
               extra top padding nudges the centered block down to sit in the
               middle of what's actually free below the logo. */}
           <section className="home-section home-section-projects home-flow-section z-projects relative flex flex-col justify-start overflow-hidden">
-            <ProjectsAmbient />
-
             <ProjectsCarousel projects={projects} />
           </section>
         </div>

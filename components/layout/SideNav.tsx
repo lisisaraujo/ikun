@@ -45,6 +45,7 @@ export default function SideNav({ projectItems }: SideNavProps) {
   const router = useRouter()
   const isHome = pathname === '/'
   const isProjectRoute = pathname.startsWith('/projects/')
+  const isEventRoute = pathname.startsWith('/events/')
   // The menu is fixed, so its colors must work on the page and on the black
   // footer. Brown disappears on the brown pages; off-white on the light one.
   const isBrownPage = pathname.startsWith('/calendar') || pathname.startsWith('/ironu')
@@ -246,7 +247,7 @@ export default function SideNav({ projectItems }: SideNavProps) {
     navigateTo(index)
   }
 
-  if (isProjectRoute && projectItems === undefined) return null
+  if (isEventRoute || (isProjectRoute && projectItems === undefined)) return null
 
   return (
     <div ref={rootRef}>

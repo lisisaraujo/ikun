@@ -101,7 +101,7 @@ export default function TeamSpread({ members, fadeClassName = '' }: TeamSpreadPr
               className="object-cover"
               sizes="(min-width: 768px) 14rem, 9rem"
             />
-            <ImageCredit image={selected.photo} />
+            <ImageCredit image={selected.photo} className="image-credit-centered" />
             <span className="artist-spread-halftone" aria-hidden="true" />
           </figure>
         )}

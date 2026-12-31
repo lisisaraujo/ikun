@@ -1,26 +1,28 @@
 import type { SanityImage } from '@/types/sanity'
 
 interface ImageCreditProps {
-  image?: SanityImage | null
+  image?: (SanityImage & { credit?: string }) | null
   className?: string
 }
 
 function formatCreditDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString('en-IE', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+  return value.slice(0, 4)
 }
 
 export default function ImageCredit({ image, className = '' }: ImageCreditProps) {
-  if (!image?.creditDate || !image.photographerName) return null
+  const photographer = image?.photographerName ?? image?.credit
+  if (!image || (!image.creditDate && !photographer)) return null
+
+  const credit = [
+    image.creditDate ? formatCreditDate(image.creditDate) : null,
+    photographer ? `© ${photographer}` : null,
+  ].filter(Boolean).join(' ')
 
   return (
     <span
-      className={`type-meta pointer-events-none absolute bottom-2 right-2 z-20 bg-black/55 px-2 py-1 text-right text-[#F3F1EB]/86 backdrop-blur-sm ${className}`}
+      className={`image-credit type-meta pointer-events-none absolute bottom-1 right-1 z-20 max-w-[72%] px-0 py-0 text-right text-[#C9C9C9] sm:bottom-2 sm:right-2 ${className}`}
     >
-      {formatCreditDate(image.creditDate)} © {image.photographerName}
+      {credit}
     </span>
   )
 }

@@ -54,9 +54,15 @@ export async function getProjectBySlug(slug: string): Promise<SanityProject | nu
 export async function getAllEvents(): Promise<CalendarEvent[]> {
   return sanityClient.fetch(
     `*[_type == "calendarEvent"] | order(date desc) {
-      _id, _createdAt, title, date, venue, city, country
+      _id, _createdAt, title, slug, date, venue, city, country,
+      tourStartDate, tourEndDate, image, ticketLink, description
     }`
   )
+}
+
+export async function getEventBySlug(slug: string): Promise<CalendarEvent | null> {
+  const events = await getAllEvents()
+  return events.find((event) => event.slug?.current === slug || event.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') === slug) ?? null
 }
 
 // ── Irònú Posts ───────────────────────────────────────────────────────────────
