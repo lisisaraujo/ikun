@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { imageCreditFields } from './shared/imageCreditFields'
 
 export default defineType({
   name: 'ironuPost',
@@ -29,6 +30,7 @@ export default defineType({
       title: 'Cover Image (optional)',
       type: 'image',
       options: { hotspot: true },
+      fields: imageCreditFields,
     }),
     defineField({
       name: 'videoUrl',
@@ -64,7 +66,7 @@ export default defineType({
             ],
           },
         },
-        { type: 'image', options: { hotspot: true } },
+        { type: 'image', options: { hotspot: true }, fields: imageCreditFields },
       ],
       validation: (Rule) => Rule.required(),
     }),

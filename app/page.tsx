@@ -60,7 +60,7 @@ export default async function HomePage() {
                 companyText={about.companyText ?? []}
               />
             ) : (
-              <p className="type-label px-4 text-[#A06B43]/70 sm:px-6 md:px-8 lg:px-10 xl:px-12">About content coming soon.</p>
+            <p className="home-page-gutter type-label text-[#A06B43]/70">About content coming soon.</p>
             )}
           </section>
         </div>
@@ -107,7 +107,7 @@ export default async function HomePage() {
 
         {/* ── CONTACT ──────────────────────────────────────────── */}
         <div id="contact" className="relative z-projects overflow-visible">
-          <section className="home-section home-flow-section z-contact relative overflow-visible px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+          <section className="home-page-gutter home-section home-flow-section z-contact relative overflow-visible">
             <div className="home-section-inner relative z-10 mx-auto grid w-full max-w-[140rem] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(32rem,0.95fr)] lg:gap-16 xl:gap-24">
               <div className="max-w-[54rem] text-left">
                 <h2 className="type-title text-[#F3F1EB]">
@@ -145,7 +145,7 @@ export default async function HomePage() {
                 <PressLinks items={contact?.pressItems} />
               </div>
 
-              <div className="editorial-frame bg-[#1C2433] p-6 shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] md:p-8 lg:p-10">
+              <div className="editorial-frame editorial-frame-rectangle bg-[#1C2433] p-6 shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] md:p-8 lg:p-10">
                 <p className="type-meta mb-7 text-[#C9C9C9]/76">Send a message</p>
                 <ContactForm />
               </div>

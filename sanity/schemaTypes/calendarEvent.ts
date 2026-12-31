@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { retired } from '../lib/retired'
+import { imageCreditFields } from './shared/imageCreditFields'
 
 export default defineType({
   name: 'calendarEvent',
@@ -37,7 +38,7 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({ name: 'eventType', title: 'Event type', type: 'string', ...retired('Not shown on the website.') }),
-    defineField({ name: 'image', title: 'Photo', type: 'image', ...retired('Not shown on the website.') }),
+    defineField({ name: 'image', title: 'Photo', type: 'image', options: { hotspot: true }, fields: imageCreditFields, ...retired('Not shown on the website.') }),
     defineField({ name: 'ticketLink', title: 'Ticket link', type: 'url', ...retired('Not shown on the website.') }),
     defineField({ name: 'description', title: 'Description', type: 'text', ...retired('Not shown on the website.') }),
   ],

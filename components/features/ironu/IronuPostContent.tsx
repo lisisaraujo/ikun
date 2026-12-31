@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/image'
 import PortableText from '@/components/ui/PortableText'
+import ImageCredit from '@/components/ui/ImageCredit'
 import YoutubeEmbed from '@/components/features/projects/YoutubeEmbed'
 import type { IronuPost } from '@/types/sanity'
 
@@ -34,6 +35,7 @@ export default function IronuPostContent({ post }: IronuPostContentProps) {
             className="object-cover"
             sizes="100vw"
           />
+          <ImageCredit image={post.coverImage} />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#8B5F3C]/30" />
         </div>
       )}

@@ -5,6 +5,7 @@ import { urlFor } from '@/lib/sanity/image'
 import { SITE_NAME } from '@/constants/site'
 import Container from './Container'
 import SectionBackdrop from './SectionBackdrop'
+import ImageCredit from '@/components/ui/ImageCredit'
 
 // ── Footer ───────────────────────────────────────────────────────────────────
 
@@ -39,13 +40,16 @@ export default async function Footer() {
                   : null
 
                 const logoEl = logoUrl ? (
-                  <Image
-                    src={logoUrl}
-                    alt={partner.name}
-                    width={150}
-                    height={48}
-                    className="object-contain max-h-12 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-90 transition-all duration-400"
-                  />
+                  <div className="relative">
+                    <Image
+                      src={logoUrl}
+                      alt={partner.name}
+                      width={150}
+                      height={48}
+                      className="object-contain max-h-12 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-90 transition-all duration-400"
+                    />
+                    <ImageCredit image={partner.logo} />
+                  </div>
                 ) : (
                     <span className="type-small text-[#F3F1EB]/70 transition-colors hover:text-[#A06B43]">
                     {partner.name}

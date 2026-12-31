@@ -287,6 +287,28 @@
     padding-block: clamp(3.5rem, 7vw, 6.5rem);
   }
 
+  /* A slightly wider desktop gutter lets the home composition breathe against
+     the dark field without changing the tighter mobile rhythm. */
+  .home-page-gutter {
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-page-gutter { padding-inline: 1.5rem; }
+  }
+
+  @media (min-width: 768px) {
+    .home-page-gutter { padding-inline: 2rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .home-page-gutter { padding-inline: 3rem; }
+  }
+
+  @media (min-width: 1280px) {
+    .home-page-gutter { padding-inline: 4rem; }
+  }
+
   .home-section-inner {
     min-height: calc(var(--home-section-height) - 5rem);
   }
@@ -306,13 +328,13 @@
   /* Fixed top chrome shares one horizontal centre line: the logo is centred
      on --chrome-center and the section menu sits on --chrome-menu-center,
      nudged down slightly because the logo's letters sit a little below the
-     image's midpoint. The logo shrinks around that centre while scrolling
-     down (--logo-scale is set by LogoScrollScale) and grows back on scroll up. */
+     image's midpoint. The logo is large in the hero/footer and smaller in
+     the content between them (--logo-scale is set by LogoScrollScale). */
   .logo-scroll-scale {
     top: var(--chrome-center);
     transform: translate(-50%, -50%) scale(var(--logo-scale, 1));
     transform-origin: center;
-    opacity: var(--logo-opacity, 1);
+    transition: transform 300ms ease;
   }
 
   .chrome-menu-line {
@@ -397,6 +419,10 @@
 
   .editorial-frame {
     clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+  }
+
+  .editorial-frame-rectangle {
+    clip-path: none !important;
   }
 
   .project-card-frame {

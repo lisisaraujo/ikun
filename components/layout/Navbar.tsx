@@ -9,54 +9,22 @@ export default function Navbar() {
   const pathname = usePathname()
   const isHome = pathname === '/'
   const [overHero, setOverHero] = useState(isHome)
-
-  // The footer is rendered on every page via the root layout, so this runs
-  // unconditionally rather than being gated by isHome.
   const [overFooter, setOverFooter] = useState(false)
 
   useEffect(() => {
-    if (!isHome) return
-
-    const heroEl = document.getElementById('hero')
-    if (!heroEl) return
-
-    let raf = 0
-    let previous: boolean | undefined
-    const updateFromScroll = () => {
-      raf = 0
-      const rect = heroEl.getBoundingClientRect()
-      const next = rect.bottom > window.innerHeight * 0.55
-      if (next !== previous) {
-        previous = next
-        setOverHero(next)
-      }
+    const root = document.documentElement
+    const handleLogoState = (event: Event) => {
+      const { inHero, inFooter } = (event as CustomEvent<{
+        inHero: boolean
+        inFooter: boolean
+      }>).detail
+      setOverHero(inHero)
+      setOverFooter(inFooter)
     }
 
-    const scheduleUpdate = () => {
-      if (!raf) raf = window.requestAnimationFrame(updateFromScroll)
-    }
-
-    scheduleUpdate()
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate, { passive: true })
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-    }
-  }, [isHome, pathname])
-
-  useEffect(() => {
-    const footerEl = document.getElementById('footer')
-    if (!footerEl) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setOverFooter(entry.isIntersecting),
-      { threshold: 0.25 }
-    )
-    observer.observe(footerEl)
-    return () => observer.disconnect()
-  }, [pathname])
+    root.addEventListener('logo-scroll-state', handleLogoState)
+    return () => root.removeEventListener('logo-scroll-state', handleLogoState)
+  }, [])
 
   function handleLogoClick(e: React.MouseEvent) {
     if (isHome) {
@@ -67,7 +35,11 @@ export default function Navbar() {
 
   if (pathname.startsWith('/projects/')) return null
 
-  const logoSrc = (isHome && overHero) || overFooter ? '/ikun-logo-white.png' : '/ikun-logo-black.png'
+  // The middle sections use the black mark in either scroll direction. The
+  // hero and footer stay white because both backgrounds are black.
+  const logoSrc = overHero || overFooter
+    ? '/ikun-logo-white.png'
+    : '/ikun-logo-black.png'
 
   return (
     <div className="logo-scroll-scale z-navbar fixed left-1/2 pointer-events-none">

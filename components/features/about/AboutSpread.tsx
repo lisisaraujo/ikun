@@ -8,6 +8,7 @@ import PortableText from '@/components/ui/PortableText'
 import { urlFor } from '@/lib/sanity/image'
 import type { SanityImage } from '@/types/sanity'
 import MoonParagraph from './MoonParagraph'
+import ImageCredit from '@/components/ui/ImageCredit'
 
 interface AboutSpreadProps {
   content: PortableTextBlock[]
@@ -116,6 +117,7 @@ export default function AboutSpread({ content, image, imageAlt, renderText, fade
         className="object-cover"
         sizes="(min-width: 768px) 19rem, 50vw"
       />
+      <ImageCredit image={image} />
       <span className="artist-spread-halftone" aria-hidden="true" />
     </figure>
   )

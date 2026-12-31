@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Arrow from '@/components/ui/Arrow'
+import ImageCredit from '@/components/ui/ImageCredit'
 import { urlFor } from '@/lib/sanity/image'
 import type { IronuPost } from '@/types/sanity'
 
@@ -19,7 +20,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
     : null
 
   return (
-    <section className="home-section z-ironu relative sticky top-0 overflow-visible px-4 pb-6 pt-10 sm:px-6 md:px-8 md:pt-14 lg:px-10 xl:px-12">
+    <section className="home-page-gutter home-section z-ironu relative sticky top-0 overflow-visible pb-6 pt-10 md:pt-14">
       <div className="home-section-inner relative z-10 mx-auto grid w-full max-w-[140rem] items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(36rem,1.15fr)] lg:gap-16 xl:gap-24">
         <div className="max-w-[54rem] text-left">
           <h2 className="type-title text-[#F3F1EB]">
@@ -36,7 +37,7 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
               <Link
                 href={`/ironu/${latestPost.slug.current}`}
                 data-cursor-tone="warm"
-                className="editorial-frame group relative block w-full bg-[#1C2433] shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] transition-transform duration-500 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70"
+                className="editorial-frame editorial-frame-rectangle group relative block w-full bg-[#1C2433] shadow-[0_24px_80px_-72px_rgba(160,107,67,0.7)] transition-transform duration-500 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/70"
                 aria-label={`Read latest Ìrònú post: ${latestPost.title}`}
               >
                 <div className="grid min-h-[22rem] md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
@@ -54,13 +55,16 @@ export default function IronuPreview({ posts }: IronuPreviewProps) {
 
                   <div className="relative min-h-[18rem] bg-[#1C2433] md:min-h-full">
                     {coverUrl ? (
-                      <Image
-                        src={coverUrl}
-                        alt={latestPost.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 18rem"
-                        className="object-cover opacity-70 grayscale-[18%] transition-[opacity,filter] duration-700 group-hover:opacity-100 group-hover:grayscale-0"
-                      />
+                      <>
+                        <Image
+                          src={coverUrl}
+                          alt={latestPost.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 18rem"
+                          className="object-cover opacity-70 grayscale-[18%] transition-[opacity,filter] duration-700 group-hover:opacity-100 group-hover:grayscale-0"
+                        />
+                        <ImageCredit image={latestPost.coverImage} />
+                      </>
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="type-display text-[#A06B43]/18" aria-hidden="true">

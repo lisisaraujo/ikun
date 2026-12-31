@@ -2,15 +2,16 @@
 
 import { useEffect } from 'react'
 
-// Below the first hero, hide the logo while moving down. On upward movement,
-// show it at half scale. Keep both transitions discrete.
-const UPWARD_SCALE = 0.5
+// The logo is intentionally reduced through the main content, then returns to
+// its hero size when the footer comes into view.
+const CONTENT_SCALE = 0.5
 const DIRECTION_THRESHOLD = 3
 
 export default function LogoScrollScale() {
   useEffect(() => {
     const root = document.documentElement
     const hero = document.getElementById('hero')
+    const footer = document.getElementById('footer')
     let raf = 0
     let directionAnchorY = window.scrollY
     let direction: 'up' | 'down' = directionAnchorY > 0 ? 'down' : 'up'
@@ -33,11 +34,20 @@ export default function LogoScrollScale() {
           directionAnchorY = y
         }
       }
-      const pastHero = y >= heroBottom()
-      const scale = pastHero && direction === 'up' ? UPWARD_SCALE : 1
-      const opacity = pastHero && direction === 'down' ? 0 : 1
+      const inHero = y < heroBottom()
+      // Contact is part of the main content, not the footer. Wait until the
+      // actual footer reaches the viewport before restoring the large mark.
+      const footerRect = footer?.getBoundingClientRect()
+      const inFooter = footerRect
+        ? footerRect.top <= 0 && footerRect.bottom > 0
+        : false
+      const scale = inHero || inFooter ? 1 : CONTENT_SCALE
       root.style.setProperty('--logo-scale', scale.toFixed(3))
-      root.style.setProperty('--logo-opacity', opacity.toFixed(3))
+      root.dataset.logoDirection = direction
+      root.dataset.logoRegion = inHero ? 'hero' : inFooter ? 'footer' : 'content'
+      root.dispatchEvent(new CustomEvent('logo-scroll-state', {
+        detail: { direction, inHero, inFooter },
+      }))
     }
 
     const onScroll = () => {
@@ -52,7 +62,8 @@ export default function LogoScrollScale() {
       window.removeEventListener('resize', onScroll)
       if (raf) window.cancelAnimationFrame(raf)
       root.style.removeProperty('--logo-scale')
-      root.style.removeProperty('--logo-opacity')
+      delete root.dataset.logoDirection
+      delete root.dataset.logoRegion
     }
   }, [])
 

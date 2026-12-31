@@ -26,7 +26,7 @@ export default function CalendarPreview({ events }: CalendarPreviewProps) {
   }
 
   return (
-    <section aria-label="Events" className="home-section z-calendar relative sticky top-0 flex flex-col justify-start overflow-hidden px-4 pb-6 pt-6 sm:px-6 md:px-8 md:pt-8 lg:px-10 xl:px-12">
+    <section aria-label="Events" className="home-page-gutter home-section z-calendar relative sticky top-0 flex flex-col justify-start overflow-hidden pb-6 pt-6 md:pt-8">
       <div className="mx-auto w-full max-w-[78rem]">
         {showWindowControls && (
           <div className="mb-3 flex justify-center">

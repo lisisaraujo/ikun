@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { retired } from '../lib/retired'
+import { imageCreditFields } from './shared/imageCreditFields'
 
 export default defineType({
   name: 'project',
@@ -45,6 +46,7 @@ export default defineType({
           title: 'Alt Text',
           type: 'string',
         }),
+        ...imageCreditFields,
       ],
     }),
 
@@ -234,6 +236,8 @@ export default defineType({
               type: 'string',
               description: 'Not on the website yet. You can already fill it in.',
             }),
+
+            ...imageCreditFields,
           ],
         },
       ],

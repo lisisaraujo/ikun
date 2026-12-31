@@ -128,7 +128,7 @@ export default function AboutContent({ about, companyText = [] }: AboutContentPr
   }
 
   return (
-    <div className="home-section-inner relative isolate mx-auto w-full max-w-[78rem] px-4 pt-2 sm:px-6 md:px-8 md:pt-3 lg:px-10 xl:px-12">
+    <div className="home-page-gutter home-section-inner relative isolate mx-auto w-full max-w-[78rem] pt-2 md:pt-3">
       {/* Header stays mounted across tab switches so tab focus is kept. */}
       <div className="about-spread mx-auto mt-4 w-full md:mt-6">
         <SpreadHeader title={tabs} />

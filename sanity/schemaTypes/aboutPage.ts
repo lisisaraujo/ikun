@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { imageCreditFields } from './shared/imageCreditFields'
 
 // Singleton — the About section. Its groups follow the section's tabs.
 export default defineType({
@@ -27,6 +28,7 @@ export default defineType({
       description: 'Shown in a circle beside the Ikùn text.',
       type: 'image',
       options: { hotspot: true },
+      fields: imageCreditFields,
     }),
     defineField({
       name: 'companyPhotoCaption',
@@ -50,6 +52,7 @@ export default defineType({
       description: 'Shown in a circle beside the Mufutau Yusuf text.',
       type: 'image',
       options: { hotspot: true },
+      fields: imageCreditFields,
     }),
     defineField({
       name: 'photoCaption',
@@ -73,7 +76,7 @@ export default defineType({
             defineField({ name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() }),
             defineField({ name: 'role', title: 'Role', type: 'string' }),
             defineField({ name: 'bio', title: 'Biography', type: 'text', rows: 6 }),
-            defineField({ name: 'photo', title: 'Photo', type: 'image', options: { hotspot: true } }),
+            defineField({ name: 'photo', title: 'Photo', type: 'image', options: { hotspot: true }, fields: imageCreditFields }),
             defineField({ name: 'photoCredit', title: 'Photo credit', type: 'string' }),
           ],
           preview: {

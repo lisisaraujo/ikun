@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import Arrow from '@/components/ui/Arrow'
+import ImageCredit from '@/components/ui/ImageCredit'
 import { urlFor } from '@/lib/sanity/image'
 import type { SanityImage, GalleryImage } from '@/types/sanity'
 
@@ -62,14 +63,17 @@ export default function ProjectGalleryHero({
       {/* Hero */}
       <div className="relative h-[60vh] md:h-[75vh] bg-[#000000] overflow-hidden">
         {coverSrc ? (
-          <Image
-            src={coverSrc}
-            alt={title}
-            fill
-            priority
-            className="object-cover opacity-75"
-            sizes="100vw"
-          />
+          <>
+            <Image
+              src={coverSrc}
+              alt={title}
+              fill
+              priority
+              className="object-cover opacity-75"
+              sizes="100vw"
+            />
+            <ImageCredit image={coverImage} />
+          </>
         ) : (
           <div className="absolute inset-0 bg-[#000000]" />
         )}
@@ -136,6 +140,7 @@ export default function ProjectGalleryHero({
                 className="object-contain animate-fadeIn"
                 priority
               />
+              <ImageCredit image={currentImage} />
             </div>
 
             {/* Prev */}

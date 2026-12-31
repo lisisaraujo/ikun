@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="chrome-menu-line z-navbar fixed left-6 -translate-y-1/2 md:left-10 lg:left-16">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A06B43] transition-colors duration-200 hover:text-[#F3F1EB]"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F3F1EB] transition-colors duration-200 hover:text-[#A06B43]"
         >
           <Arrow direction="left" className="h-3.5 w-3.5" />
           Back

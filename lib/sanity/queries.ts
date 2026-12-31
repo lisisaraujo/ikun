@@ -42,7 +42,7 @@ export async function getProjectBySlug(slug: string): Promise<SanityProject | nu
         _key, label, venue, city, country, endDate,
         "startDate": coalesce(startDate, date)
       },
-      images[] { _key, asset, hotspot, crop, alt, caption, credit },
+      images[] { _key, asset, hotspot, crop, alt, caption, credit, creditDate, photographerName },
       videoUrl
     }`,
     { slug }

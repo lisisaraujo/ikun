@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { imageCreditFields } from './shared/imageCreditFields'
 
 // Singleton — the "Supported by" logos in the footer.
 export default defineType({
@@ -18,7 +19,7 @@ export default defineType({
           title: 'Partner or funder',
           fields: [
             defineField({ name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required() }),
-            defineField({ name: 'logo', title: 'Logo', type: 'image' }),
+            defineField({ name: 'logo', title: 'Logo', type: 'image', options: { hotspot: true }, fields: imageCreditFields }),
             defineField({ name: 'url', title: 'Website', type: 'url' }),
           ],
           preview: {

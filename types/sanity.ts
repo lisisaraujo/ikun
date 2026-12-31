@@ -19,7 +19,10 @@ export interface SanityImage {
     left: number
     right: number
   }
+  creditDate?: string
+  photographerName?: string
   caption?: string
+  alt?: string
 }
 
 export interface SanitySlug {
@@ -46,7 +49,6 @@ export interface ProjectPerformanceDate {
 
 export interface GalleryImage extends SanityImage {
   _key: string
-  alt?: string
   credit?: string
 }
 

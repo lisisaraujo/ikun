@@ -346,15 +346,21 @@ export default function SideNav({ projectItems }: SideNavProps) {
         aria-label={open ? 'Close navigation menu' : isProjectMenu ? 'Open project menu' : 'Open section menu'}
         className="chrome-menu-line z-sidenav-toggle group fixed right-5 flex -translate-y-1/2 max-w-[calc(100vw-2.5rem)] items-center justify-center gap-2 bg-transparent px-2 py-2 text-[#A06B43] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A06B43]/60 md:hidden"
       >
-        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
-        <span className={`type-label ${menuAccentColor} transition-colors duration-300`}>
-          {open
-            ? 'Menu'
-            : isProjectMenu && activeProject
-              ? activeProject.year
-              : menuItems[activeMenuIndex]?.label}
-        </span>
-        <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
+        {open ? (
+          <span aria-hidden="true" className="font-[family-name:var(--font-body)] text-3xl font-light leading-none text-[#F3F1EB]">
+            ×
+          </span>
+        ) : (
+          <>
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
+            <span className={`type-label ${menuAccentColor} transition-colors duration-300`}>
+              {isProjectMenu && activeProject
+                ? activeProject.year
+                : menuItems[activeMenuIndex]?.label}
+            </span>
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${menuDotColor}`} />
+          </>
+        )}
       </button>
 
       <div

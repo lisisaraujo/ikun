@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/image'
 import type { CSSProperties } from 'react'
 import type { TeamMember } from '@/types/sanity'
+import ImageCredit from '@/components/ui/ImageCredit'
 
 // With less room than this to the right of the Team tab (phones), the names
 // are centred on the screen like the tabs above them.
@@ -100,6 +101,7 @@ export default function TeamSpread({ members, fadeClassName = '' }: TeamSpreadPr
               className="object-cover"
               sizes="(min-width: 768px) 14rem, 9rem"
             />
+            <ImageCredit image={selected.photo} />
             <span className="artist-spread-halftone" aria-hidden="true" />
           </figure>
         )}

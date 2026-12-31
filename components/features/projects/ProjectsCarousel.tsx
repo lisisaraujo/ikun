@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Arrow from '@/components/ui/Arrow'
+import ImageCredit from '@/components/ui/ImageCredit'
 import { urlFor } from '@/lib/sanity/image'
 import type { SanityProject } from '@/types/sanity'
 
@@ -99,7 +100,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
 
   return (
     <div
-      className="relative mx-auto flex w-full max-w-[140rem] flex-col px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12"
+      className="home-page-gutter relative mx-auto flex w-full max-w-[140rem] flex-col"
       onWheel={handleWheel}
     >
       <div className="relative">
@@ -117,13 +118,16 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-[#000000]">
                   {coverUrl ? (
-                    <Image
-                      src={coverUrl}
-                      alt={project.coverImage?.alt || project.title}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 50vw"
-                      className="object-cover opacity-80 grayscale-[18%] transition-[opacity,filter] duration-700 ease-out group-hover:opacity-100 group-hover:grayscale-0"
-                    />
+                    <>
+                      <Image
+                        src={coverUrl}
+                        alt={project.coverImage?.alt || project.title}
+                        fill
+                        sizes="(max-width: 767px) 100vw, 50vw"
+                        className="object-cover opacity-80 grayscale-[18%] transition-[opacity,filter] duration-700 ease-out group-hover:opacity-100 group-hover:grayscale-0"
+                      />
+                      <ImageCredit image={project.coverImage} />
+                    </>
                   ) : (
                     <div className="absolute inset-0 bg-[#111827]" />
                   )}
